@@ -6,7 +6,7 @@ export const pl: Texts = {
         description:
             'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
         imageAlt:
-            'BuraBury na kremowym tle, pod ziarnistym pomarańczowo-brązowo-fioletowym gradientem',
+            'Kremowy emblemat BB na ziarnistym, ciemnym gradiencie z pomarańczową i fioletową poświatą',
     },
     nav: {
         label: 'Menu',

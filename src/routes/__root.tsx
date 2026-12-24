@@ -43,6 +43,7 @@ export const Route = createRootRoute({
         links: [
             ...[belleza, dmMono, dmMonoMedium].map(preloadFont),
             { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon.png' },
+            { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/icon.svg' },
             { rel: 'apple-touch-icon', href: '/icon.png' },
         ],
     }),

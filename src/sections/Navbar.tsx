@@ -6,7 +6,9 @@ export default function Navbar() {
 
     return (
         <header className="sticky top-0 z-10 flex h-navbar items-center justify-between gap-6 bg-cream px-gutter text-sm">
-            <span>{hero.tagline}</span>
+            <a href="#top" className="flex min-h-11 items-center">
+                {hero.tagline}
+            </a>
             <BurgerMenu />
         </header>
     )
