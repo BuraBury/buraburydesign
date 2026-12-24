@@ -1,0 +1,65 @@
+import '@fontsource/belleza/latin-400.css'
+import belleza from '@fontsource/belleza/files/belleza-latin-400-normal.woff2?url'
+import '@fontsource/dm-mono/400.css'
+import '@fontsource/dm-mono/400-italic.css'
+import '@fontsource/dm-mono/500.css'
+import dmMono from '@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2?url'
+import dmMonoMedium from '@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2?url'
+import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import { languageOf } from '../data/languages.ts'
+import { siteName, siteUrl } from '../data/links.ts'
+import { texts } from '../data/texts.ts'
+import { useLanguage } from '../hooks/useLanguage.ts'
+import '../index.css'
+import NotFoundPage from '../pages/NotFoundPage.tsx'
+
+const preloadFont = (href: string) => ({
+    rel: 'preload',
+    as: 'font',
+    type: 'font/woff2',
+    href,
+    crossOrigin: 'anonymous' as const,
+})
+
+const notFoundTitle = (path: string) => `${texts[languageOf(path)].notFound.title} | ${siteName}`
+
+export const Route = createRootRoute({
+    head: ({ matches }) => ({
+        meta: [
+            { charSet: 'UTF-8' },
+            { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
+            { name: 'version', content: import.meta.env.VITE_VERSION },
+            { name: 'theme-color', content: '#f4ecdd' },
+            { property: 'og:type', content: 'website' },
+            { property: 'og:site_name', content: siteName },
+            { property: 'og:image', content: `${siteUrl}/link-preview.jpg` },
+            { property: 'og:image:type', content: 'image/jpeg' },
+            { property: 'og:image:width', content: '1200' },
+            { property: 'og:image:height', content: '630' },
+            { name: 'twitter:card', content: 'summary_large_image' },
+            { title: notFoundTitle(matches.at(-1)!.pathname) },
+        ],
+        links: [
+            ...[belleza, dmMono, dmMonoMedium].map(preloadFont),
+            { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon.png' },
+            { rel: 'apple-touch-icon', href: '/icon.png' },
+        ],
+    }),
+    shellComponent: Shell,
+    notFoundComponent: NotFoundPage,
+})
+
+function Shell({ children }: { children: ReactNode }) {
+    return (
+        <html lang={useLanguage()}>
+            <head>
+                <HeadContent />
+            </head>
+            <body>
+                {children}
+                <Scripts />
+            </body>
+        </html>
+    )
+}
