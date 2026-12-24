@@ -57,6 +57,10 @@
     );
 
     --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Inline, because the duration is set on each glow and does not exist at the root. */
+@theme inline {
     --animate-blob: blob var(--drift-duration) ease-in-out infinite;
 
     @keyframes blob {
