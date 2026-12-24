@@ -11,7 +11,7 @@ export default function Projects() {
     const { projects } = useTexts()
 
     return (
-        <section id="projects" className="pt-[clamp(3.5rem,6vw,5.5rem)]">
+        <section id="projects" className="projects pt-[clamp(3.5rem,6vw,5.5rem)]">
             <h2 className="px-gutter pb-[clamp(1.75rem,3vw,2.75rem)] text-heading">
                 {projects.heading}
             </h2>
