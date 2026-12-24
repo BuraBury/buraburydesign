@@ -20,7 +20,7 @@ export default function GrainGradient({ glows, grain, moving = false }: Props) {
 
     return (
         <div aria-hidden="true" className="@container-size absolute inset-0 overflow-hidden">
-            {glows.map(({ left, top, width, height, color, blur, opacity, rotate = 0 }, index) => (
+            {glows.map(({ left, top, width, height, color, blur, opacity }, index) => (
                 <div
                     key={`${left} ${top}`}
                     className={`absolute rounded-[50%] ${moving ? 'motion-safe:animate-blob' : ''}`}
@@ -32,7 +32,6 @@ export default function GrainGradient({ glows, grain, moving = false }: Props) {
                         background: color,
                         filter: `blur(min(${blur}px, 7vw))`,
                         opacity,
-                        rotate: `${rotate}deg`,
                         ...(moving && drift(index)),
                     }}
                 />

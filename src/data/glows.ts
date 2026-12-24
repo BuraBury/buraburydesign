@@ -6,59 +6,15 @@ export type Glow = {
     color: string
     blur: number
     opacity?: number
-    rotate?: number
 }
 
 export const heroGlows: Glow[] = [
-    { left: -15, top: -25, width: 90, height: 55, color: '#f1e4be', blur: 60 },
-    { left: 55, top: -20, width: 60, height: 42, color: '#cfc9be', blur: 60 },
-    {
-        left: 20,
-        top: 12,
-        width: 50,
-        height: 16,
-        color: '#a8a299',
-        blur: 45,
-        opacity: 0.8,
-        rotate: 14,
-    },
-    {
-        left: -10,
-        top: 42,
-        width: 120,
-        height: 40,
-        color: '#2a2118',
-        blur: 60,
-        opacity: 0.95,
-        rotate: 8,
-    },
-    {
-        left: 35,
-        top: 38,
-        width: 60,
-        height: 28,
-        color: '#3a3022',
-        blur: 55,
-        opacity: 0.9,
-        rotate: 14,
-    },
-    { left: -14, top: 34, width: 26, height: 34, color: '#ee5a1c', blur: 50 },
-    { left: -8, top: 48, width: 16, height: 16, color: '#ff9a1f', blur: 36 },
-    { left: -16, top: 82, width: 80, height: 34, color: '#2a2118', blur: 50, opacity: 0.95 },
-    { left: 20, top: 84, width: 50, height: 30, color: '#17130f', blur: 50 },
-    {
-        left: 86,
-        top: 54,
-        width: 28,
-        height: 26,
-        color: '#b58fdb',
-        blur: 46,
-        opacity: 0.95,
-        rotate: 20,
-    },
-    { left: 50, top: 82, width: 36, height: 40, color: '#ec4e1a', blur: 50 },
-    { left: 82, top: 84, width: 34, height: 34, color: '#221a14', blur: 40 },
-    { left: 95, top: -4, width: 16, height: 24, color: '#f28a2a', blur: 44, opacity: 0.9 },
+    { left: -10, top: -14, width: 70, height: 40, color: '#3a3022', blur: 60 },
+    { left: -26, top: 30, width: 44, height: 30, color: '#ee5a1c', blur: 60 },
+    { left: -18, top: 39, width: 24, height: 13, color: '#ff9a1f', blur: 42 },
+    { left: 30, top: 74, width: 70, height: 34, color: '#5b5348', blur: 60, opacity: 0.55 },
+    { left: 72, top: -12, width: 48, height: 32, color: '#b58fdb', blur: 60, opacity: 0.85 },
+    { left: 84, top: 82, width: 36, height: 26, color: '#ec4e1a', blur: 60, opacity: 0.9 },
 ]
 
 export const contactGlows: Glow[] = [
