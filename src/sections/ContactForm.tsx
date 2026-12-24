@@ -1,5 +1,5 @@
 import { useHydrated } from '@tanstack/react-router'
-import { useLayoutEffect, useRef, useState, type ChangeEvent, type SubmitEvent } from 'react'
+import { useState, type ChangeEvent, type SubmitEvent } from 'react'
 import { InputField, TextAreaField } from '../components/FormField.tsx'
 import { email } from '../data/links.ts'
 import { serviceIds } from '../data/services.ts'
@@ -7,13 +7,7 @@ import { useTexts } from '../hooks/useTexts.ts'
 import { findErrors, isTooLong, maxLengths, type FieldErrors } from '../lib/contactMessage.ts'
 import { sendContactMessage } from '../lib/sendContactMessage.ts'
 
-export default function ContactForm() {
-    const [sent, setSent] = useState(false)
-
-    return sent ? <ThankYou /> : <MessageForm onSent={() => setSent(true)} />
-}
-
-function MessageForm({ onSent }: { onSent: () => void }) {
+export default function ContactForm({ onSent }: { onSent: () => void }) {
     const { contact } = useTexts()
     const hydrated = useHydrated()
     const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle')
@@ -127,24 +121,6 @@ function BotTrap() {
     return (
         <div aria-hidden="true" className="sr-only">
             <input name="topic" tabIndex={-1} autoComplete="off" />
-        </div>
-    )
-}
-
-function ThankYou() {
-    const { heading, text } = useTexts().contact.sent
-    const headingRef = useRef<HTMLHeadingElement>(null)
-
-    useLayoutEffect(() => {
-        headingRef.current?.focus()
-    }, [])
-
-    return (
-        <div className="flex min-h-80 flex-col justify-center gap-3">
-            <h3 ref={headingRef} tabIndex={-1} className="text-3xl leading-[1.1] outline-none">
-                {heading}
-            </h3>
-            <p>{text}</p>
         </div>
     )
 }

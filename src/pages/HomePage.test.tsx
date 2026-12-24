@@ -42,7 +42,9 @@ it('sends the message and says thank you', async () => {
     await openPage('/')
     fillInAndSend()
 
-    expect(await screen.findByRole('heading', { name: 'Thank you' })).toHaveFocus()
+    expect(await screen.findByRole('heading', { name: 'Got your email!' })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Thanks for reaching out' })).toBeVisible()
+    expect(screen.queryByRole('heading', { name: 'Wanna collaborate?' })).toBeNull()
     expect(Object.fromEntries(send.mock.calls[0][0].data)).toEqual({
         name: 'Anna Nowak',
         email: 'anna@example.com',
