@@ -1,6 +1,6 @@
 # BuraBury design
 
-The [README](README.md) has the setup and the project layout. Read it before you look for where something lives.
+The [README](README.md) has the setup, the project layout and the release steps. Read it before you look for where something lives.
 
 ## Before every commit
 
@@ -9,9 +9,10 @@ Run `npm run check` and fix what fails until it passes. The pre-commit hook is o
 - Fix formatting with `npm run format`, not by hand.
 - When the hook stops a commit, fix the cause and commit again. Never use `git commit --no-verify`.
 
-## Commits
+## Branches and commits
 
-Write commit messages as Conventional Commits, with a scope when the change has one: `feat(contact): …`, `fix(hero): …`.
+- Work on a branch from `dev`. `main` only changes with a release.
+- Write commit messages as Conventional Commits, with a scope when the change has one: `feat(contact): …`, `fix(hero): …`.
 
 ## Dependencies
 
