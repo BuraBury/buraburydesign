@@ -22,6 +22,7 @@
 
     --spacing-gutter: clamp(1.25rem, 4.5vw, 4rem);
     --spacing-navbar: 4.75rem;
+    --spacing-hero: clamp(25rem, 35vw, 33.75rem);
     --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
 
     --animate-blob: blob 16s ease-in-out infinite;
@@ -87,7 +88,97 @@
     }
 }
 
+@keyframes hero-above-navbar {
+    from,
+    to {
+        z-index: 20;
+    }
+}
+
+@keyframes hero-backdrop-enter {
+    from {
+        translate: 0 calc(-1 * var(--hero-top));
+        scale: tan(atan2(101vw, var(--hero-width))) tan(atan2(100lvh + 5rem, var(--spacing-hero)));
+    }
+}
+
+@keyframes hero-emblem-enter {
+    from {
+        translate: 0 calc(50svh - var(--hero-top) - var(--spacing-hero) / 2);
+    }
+}
+
+@keyframes hero-letter-enter {
+    from {
+        translate: 0 1.3em;
+    }
+}
+
+@keyframes hero-word-enter {
+    from {
+        translate: 0 1em;
+        opacity: 0;
+    }
+}
+
+@keyframes projects-enter {
+    from {
+        translate: 0 8rem;
+        opacity: 0;
+    }
+}
+
+@keyframes rise {
+    from {
+        translate: 0 3rem;
+        opacity: 0;
+    }
+}
+
 @layer components {
+    /* Only translate and scale move: Safari redraws the blur and grain on every frame when the size changes. */
+    .hero-frame {
+        --hero-top: calc(var(--spacing-navbar) + 1rem);
+        --hero-width: calc(100vw - 2 * var(--spacing-gutter));
+        --hero-enter: 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.4s backwards;
+
+        .hero-backdrop {
+            transform-origin: top;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: hero-above-navbar var(--hero-enter);
+
+            .hero-backdrop {
+                animation: hero-backdrop-enter var(--hero-enter);
+            }
+
+            .hero-emblem {
+                animation: hero-emblem-enter var(--hero-enter);
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-wordmark {
+            clip-path: inset(-0.1em -0.1em -0.25em);
+
+            span {
+                animation: hero-letter-enter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1)
+                    calc(1.5s + var(--enter-order) * 0.07s) backwards;
+            }
+        }
+
+        .hero-lead span {
+            animation: hero-word-enter 0.95s cubic-bezier(0.2, 0.8, 0.2, 1)
+                calc(2s + var(--enter-order) * 0.055s) backwards;
+        }
+
+        .projects {
+            animation: projects-enter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 3s backwards;
+        }
+    }
+
     .burger-menu {
         --menu-transition: 0.45s cubic-bezier(0.45, 0, 0.2, 1);
         transition: --menu-open var(--menu-transition);
@@ -164,6 +255,15 @@
 
         &[open]::details-content {
             grid-template-rows: 1fr;
+        }
+
+        /* A fixed distance, because an open item can be taller than the screen and would stay faded. */
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: view()) and (animation-range: entry) {
+                animation: rise auto linear backwards;
+                animation-timeline: view();
+                animation-range: entry entry 10rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
