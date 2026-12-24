@@ -4,7 +4,7 @@ export const en: Texts = {
     meta: {
         title: 'BuraBury design | Brand and web design for the beauty industry',
         description:
-            'Logos, branding, websites and social templates for people who make others feel good.',
+            'Logos, branding, websites and social media templates for those who make the world more beautiful.',
         imageAlt: 'The cream BB emblem on a grainy dark gradient with orange and purple glows',
     },
     nav: {
@@ -14,55 +14,57 @@ export const en: Texts = {
         language: 'Language',
         projects: 'Projects',
         services: 'Services',
+        about: 'About me',
         contact: 'Contact',
     },
     hero: {
         tagline: 'Brand and web design',
-        lead: 'Logos, branding, websites and social templates for people who make others feel good.',
+        lead: 'Logos, branding, websites and social media templates for those who make the world more beautiful.',
     },
     projects: {
-        heading: 'My projects',
-        cloudea: {
-            status: 'Live',
-            text: 'Prices, pretty nails and booking, all in one place. For a nail studio in Zgorzelec, in Polish and German.',
-            imageAlt: 'Cloudea home page: a dark oval emblem on a pearl background',
-        },
-        garnizen: {
-            status: 'Launching soon',
-            text: 'A calm little corner of the internet for a beauty and body-therapy studio in Gdańsk.',
-            imageAlt:
-                'Garnizen holding page: the white Garnizen logo on a grainy garnet and copper gradient',
+        heading: 'Projects',
+        items: {
+            cloudea: {
+                status: 'Live',
+                text: 'Great nails and online booking, all in one place. A nail studio in Zgorzelec.\nWebsite in Polish and German.',
+                imageAlt: 'Cloudea home page: a dark oval emblem on a pearl background',
+            },
+            garnizen: {
+                status: 'Launching soon',
+                text: 'A calm little corner of the internet for a beauty and body-therapy studio in Gdańsk.',
+                imageAlt:
+                    'Garnizen holding page: the white Garnizen logo on a grainy garnet and copper gradient',
+            },
         },
     },
     services: {
         heading: 'What can I make for you?',
+        priceFrom: 'from',
         items: {
             logo: {
                 name: 'Logo design',
-                text: 'I draw your logo from scratch, after a proper chat about you and your style.',
+                text: 'We talk about what you need, and I draw your logo. I get to know your style and refine the design until it fits you.',
             },
             brand: {
                 name: 'Brand book and identity',
-                text: 'I pick your colours and fonts, set the mood, and put it all in one easy guide. I can also design your price list, gift cards and business cards to match.',
+                text: 'Together we choose the colours, text styles, textures and effects that capture the mood of your brand. At the end you get a simple guide with everything collected and explained in one place. Consistent branding makes your business stand out and stay in people’s minds.',
             },
             website: {
                 name: 'Website development',
-                text: 'I design and code your site myself, so everything matches your brand, down to the last button. And once it’s live, I’m still here to help with updates and fixes.',
+                text: 'I’m a full-stack developer with 10 years of commercial experience. I’ll design and code your website myself, so everything will be just the way you want it, down to the last button. And once it’s live, I’ll help with changes and fixes. I offer ongoing support too.',
             },
             social: {
                 name: 'Social media templates',
-                text: 'I design posts and stories in your style. You just swap the photo and text, and post.',
+                text: 'I also design social media content in your style. You just swap the photo and text, then post.',
             },
         },
     },
     about: {
         heading: 'Hi, I’m Paulina',
-        work: 'A web developer with a soft spot for the beauty industry. You do the glow-ups, I make sure they look just as good online.',
-        life: 'When I’m not working, I’m out surfing. I also love dogs, so you’ll have to send me your dog pics.',
+        work: 'I’ve been building websites professionally for 10 years as a full-stack developer. I have a soft spot for the beauty industry, and wellness projects are my favourite.\nYou do the glow-ups, and I make sure they look just as good online.',
+        life: 'After work I surf and swoon over dogs.',
         photoAlt:
             'Paulina in a pink cap and sunglasses, in front of red flowers and a sunlit stone wall',
-        instagram: 'Follow me on Instagram',
-        github: 'See my code on GitHub',
     },
     contact: {
         heading: 'Wanna collaborate?',
@@ -93,6 +95,5 @@ export const en: Texts = {
             text: 'I’ll write back as soon as possible. Cheers.',
         },
     },
-    footer: { mail: 'mail', madeIn: 'Made in Poland' },
     notFound: { title: 'This page doesn’t exist', back: 'Back to the home page' },
 }

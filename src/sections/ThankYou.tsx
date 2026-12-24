@@ -10,7 +10,7 @@ export default function ThankYou() {
     }, [])
 
     return (
-        <div className="flex min-h-80 flex-col justify-center gap-3">
+        <div className="flex min-h-[min(20rem,45svh)] flex-col justify-center gap-3">
             <h3 ref={headingRef} tabIndex={-1} className="text-3xl leading-[1.1] outline-none">
                 {heading}
             </h3>
