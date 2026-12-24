@@ -1,3 +1,4 @@
+import emblem from '../assets/emblem.svg'
 import paulinaSmall from '../assets/paulina-small.webp'
 import paulina from '../assets/paulina.webp'
 import { github, instagram } from '../data/links.ts'
@@ -21,7 +22,7 @@ export default function About() {
                 loading="lazy"
                 className="min-w-0 flex-[1_1_27.5rem]"
             />
-            <div className="flex min-w-0 flex-[1.17_1_27.5rem] flex-col gap-7 pt-[clamp(3rem,9vw,8.5rem)] pr-gutter pb-[clamp(4.5rem,9vw,8.5rem)] pl-[clamp(1.25rem,5.1vw,5.5rem)]">
+            <div className="flex min-w-0 flex-[1.17_1_27.5rem] flex-col gap-7 self-stretch pt-[clamp(3rem,9vw,8.5rem)] pr-gutter pb-gutter pl-[clamp(1.25rem,5.1vw,5.5rem)]">
                 <h2 className="-mt-[0.14em] text-heading">{about.heading}</h2>
                 <p className="max-w-130 text-intro leading-[1.55]">{about.work}</p>
                 <p className="max-w-130 text-intro leading-[1.55]">{about.life}</p>
@@ -32,6 +33,9 @@ export default function About() {
                     <a href={github} className={linkStyle}>
                         {about.github}
                     </a>
+                </div>
+                <div className="mt-auto flex size-[clamp(7rem,12vw,10rem)] items-center justify-center self-end rounded-full bg-orange">
+                    <img src={emblem} alt="" className="w-3/5" />
                 </div>
             </div>
         </section>
