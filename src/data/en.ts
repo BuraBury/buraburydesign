@@ -5,7 +5,7 @@ export const en: Texts = {
         title: 'BuraBury design | Brand and web design for the beauty industry',
         description:
             'Logos, branding, websites and social templates for people who make others feel good.',
-        imageAlt: 'BuraBury, on cream under a grainy orange, brown and purple gradient',
+        imageAlt: 'The cream BB emblem on a grainy dark gradient with orange and purple glows',
     },
     nav: {
         label: 'Menu',
