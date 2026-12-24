@@ -39,7 +39,7 @@ export type Texts = {
         send: string
         sending: string
         failed: string
-        sent: { heading: string; text: string }
+        sent: { title: string; heading: string; text: string }
     }
     footer: { mail: string; madeIn: string }
     notFound: { title: string; back: string }

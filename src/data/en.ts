@@ -87,7 +87,11 @@ export const en: Texts = {
         send: 'Send message',
         sending: 'Sending…',
         failed: 'That didn’t send. Try again, or email me at',
-        sent: { heading: 'Thank you', text: 'Got your message! I’ll write back by email.' },
+        sent: {
+            title: 'Thanks for reaching out',
+            heading: 'Got your email!',
+            text: 'I’ll write back as soon as possible. Cheers.',
+        },
     },
     footer: { mail: 'mail', madeIn: 'Made in Poland' },
     notFound: { title: 'This page doesn’t exist', back: 'Back to the home page' },

@@ -88,7 +88,11 @@ export const pl: Texts = {
         send: 'Wyślij wiadomość',
         sending: 'Wysyłam…',
         failed: 'Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na',
-        sent: { heading: 'Dzięki!', text: 'Mam Twoją wiadomość! Odpiszę mailem.' },
+        sent: {
+            title: 'Dzięki za kontakt',
+            heading: 'Mam Twojego maila!',
+            text: 'Odpiszę najszybciej, jak się da. Do usłyszenia.',
+        },
     },
     footer: { mail: 'mail', madeIn: 'Zrobione w Polsce' },
     notFound: { title: 'Nie ma takiej strony', back: 'Wróć na stronę główną' },
