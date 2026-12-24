@@ -1,4 +1,18 @@
 @import 'tailwindcss';
+@import './styles/hero.css' layer(components);
+@import './styles/projects.css' layer(components);
+@import './styles/services.css' layer(components);
+@import './styles/about.css' layer(components);
+@import './styles/contact.css' layer(components);
+@import './styles/menu.css' layer(components);
+
+@custom-variant contact-split (@media (width >= 55rem) and (height >= 35rem));
+
+@custom-variant compact-form {
+    @media ((width < 40rem) and (height < 44rem)) or (height < 35rem) {
+        @slot;
+    }
+}
 
 @theme {
     --color-*: initial;
@@ -13,19 +27,37 @@
     --font-sans: 'DM Mono', monospace;
     --font-wordmark: Belleza, Optima, sans-serif;
 
-    --text-wordmark: clamp(4.75rem, 14vw, 13.5rem);
+    --text-wordmark: min(22vw, clamp(4.75rem, 14vw, 13.5rem));
+    --text-wordmark--line-height: 0.95;
     --text-heading: clamp(1.75rem, 3.6vw, 3.25rem);
     --text-menu: clamp(2.5rem, 7vw, 5.5rem);
     --text-project: clamp(1.5625rem, 2.6vw, 2.375rem);
     --text-service: clamp(1.1875rem, 1.8vw, 1.625rem);
+    --text-service--line-height: 1.15;
     --text-intro: clamp(1rem, 1.25vw, 1.125rem);
 
     --spacing-gutter: clamp(1.25rem, 4.5vw, 4rem);
     --spacing-navbar: 4.75rem;
-    --spacing-hero: clamp(25rem, 35vw, 33.75rem);
+    --spacing-hero-top: min(1rem, 2svh);
+    --spacing-hero-gap: min(1.5rem, 3svh);
+    --spacing-hero-bottom: min(2rem, 4svh);
+    --spacing-projects-top: min(clamp(3.5rem, 6vw, 5.5rem), 8svh);
+    --spacing-hero: clamp(
+        2.5rem,
+        100svh - var(--spacing-navbar) - var(--spacing-hero-top) - var(--spacing-hero-gap) -
+            var(--hero-text-height) - var(--spacing-hero-bottom) - var(--spacing-projects-top) -
+            1.05 * var(--text-heading) - 1rem,
+        clamp(25rem, 35vw, 33.75rem)
+    );
     --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
+    --spacing-below-navbar: max(100svh - var(--spacing-navbar), 18rem);
+    --spacing-service: clamp(4.25rem, 6vw, 5.5rem);
+    --spacing-under-service: calc(
+        (var(--spacing-service) - var(--text-service--line-height) * var(--text-service)) / 2
+    );
 
-    --animate-blob: blob 16s ease-in-out infinite;
+    --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --animate-blob: blob var(--drift-duration) ease-in-out infinite;
 
     @keyframes blob {
         33% {
@@ -53,6 +85,36 @@
 }
 
 @layer base {
+    :root {
+        --wordmark-top: calc(
+            var(--spacing-hero-top) + var(--spacing-hero) + var(--spacing-hero-gap)
+        );
+        --navbar-wordmark: 1.75rem;
+        --navbar-wordmark-top: calc(
+            (var(--spacing-navbar) - var(--text-wordmark--line-height) * var(--navbar-wordmark)) / 2
+        );
+        --wordmark-docked: calc(
+            var(--spacing-navbar) + var(--wordmark-top) - var(--navbar-wordmark-top)
+        );
+        --hero-lead-height: calc(4 * 1.6rem + 0.875rem);
+        /* The hero shrinks by this so that the projects heading fits on the first screen. */
+        --hero-text-height: calc(
+            var(--text-wordmark--line-height) * var(--text-wordmark) + 1rem +
+                var(--hero-lead-height)
+        );
+
+        @media (width >= 54rem) or ((width >= 35.5rem) and (height < 30rem)) {
+            --hero-text-height: max(
+                var(--text-wordmark--line-height) * var(--text-wordmark),
+                var(--hero-lead-height)
+            );
+        }
+
+        @media (height < 30rem) {
+            --text-wordmark: min(14vw, 16svh);
+        }
+    }
+
     html {
         scroll-behavior: smooth;
         scrollbar-gutter: stable;
@@ -81,195 +143,24 @@
         outline-offset: 4px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
+    @variant motion-reduce {
         html {
             scroll-behavior: auto;
         }
     }
 }
 
-@keyframes hero-above-navbar {
-    from,
-    to {
-        z-index: 20;
-    }
-}
-
-@keyframes hero-backdrop-enter {
-    from {
-        translate: 0 calc(-1 * var(--hero-top));
-        scale: tan(atan2(101vw, var(--hero-width))) tan(atan2(100lvh + 5rem, var(--spacing-hero)));
-    }
-}
-
-@keyframes hero-emblem-enter {
-    from {
-        translate: 0 calc(50svh - var(--hero-top) - var(--spacing-hero) / 2);
-    }
-}
-
-@keyframes hero-letter-enter {
-    from {
-        translate: 0 1.3em;
-    }
-}
-
-@keyframes hero-word-enter {
-    from {
-        translate: 0 1em;
-        opacity: 0;
-    }
-}
-
-@keyframes projects-enter {
-    from {
-        translate: 0 8rem;
-        opacity: 0;
-    }
-}
-
 @keyframes rise {
     from {
-        translate: 0 3rem;
+        translate: 0 var(--rise-from);
         opacity: 0;
     }
 }
 
 @layer components {
-    /* Only translate and scale move: Safari redraws the blur and grain on every frame when the size changes. */
-    .hero-frame {
-        --hero-top: calc(var(--spacing-navbar) + 1rem);
-        --hero-width: calc(100vw - 2 * var(--spacing-gutter));
-        --hero-enter: 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.4s backwards;
-
-        .hero-backdrop {
-            transform-origin: top;
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            animation: hero-above-navbar var(--hero-enter);
-
-            .hero-backdrop {
-                animation: hero-backdrop-enter var(--hero-enter);
-            }
-
-            .hero-emblem {
-                animation: hero-emblem-enter var(--hero-enter);
-            }
-        }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .hero-wordmark {
-            clip-path: inset(-0.1em -0.1em -0.25em);
-
-            span {
-                animation: hero-letter-enter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1)
-                    calc(1.5s + var(--enter-order) * 0.07s) backwards;
-            }
-        }
-
-        .hero-lead span {
-            animation: hero-word-enter 0.95s cubic-bezier(0.2, 0.8, 0.2, 1)
-                calc(2s + var(--enter-order) * 0.055s) backwards;
-        }
-
-        .projects {
-            animation: projects-enter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 3s backwards;
-        }
-    }
-
-    .burger-menu {
-        --menu-transition: 0.45s cubic-bezier(0.45, 0, 0.2, 1);
-        transition: --menu-open var(--menu-transition);
-
-        &:has(dialog[open]) {
-            --menu-open: 1;
-        }
-
-        .menu-button {
-            transition: --plus var(--menu-transition);
-        }
-
-        &:has(dialog[open]) .menu-button {
-            --plus: 1;
-        }
-
-        @media (hover: hover) {
-            &:not([data-ignores-hover]) .menu-button:hover {
-                --plus: 1;
-            }
-        }
-
-        dialog {
-            transition:
-                display var(--menu-transition) allow-discrete,
-                overlay var(--menu-transition) allow-discrete;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            --menu-transition: 0s;
-        }
-    }
-
-    /* The letters are cut out of ink, which a purple wave pushes up and out on hover. */
-    .liquid-link {
-        --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 220' preserveAspectRatio='none'%3E%3Cpath fill='%23b58fdb' d='M0 20Q37.5-20 75 20T150 20V220H0Z'/%3E%3C/svg%3E");
-        background-image: var(--wave), linear-gradient(currentColor, currentColor);
-        background-position:
-            0 1.7em,
-            0 0;
-        background-repeat: repeat-x;
-        background-size:
-            1.5em 2.2em,
-            100% 2.1em;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        transition: background-position 0.9s cubic-bezier(0.3, 0.1, 0.3, 1);
-
-        @media (hover: hover) {
-            &:hover {
-                background-position:
-                    3em -0.45em,
-                    0 -2.15em;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none;
-        }
-
-        @media (forced-colors: active) {
-            -webkit-text-fill-color: currentColor;
-        }
-    }
-
-    .service {
-        &::details-content {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition:
-                grid-template-rows 0.4s ease-in-out,
-                content-visibility 0.4s allow-discrete;
-        }
-
-        &[open]::details-content {
-            grid-template-rows: 1fr;
-        }
-
-        /* A fixed distance, because an open item can be taller than the screen and would stay faded. */
-        @media (prefers-reduced-motion: no-preference) {
-            @supports (animation-timeline: view()) and (animation-range: entry) {
-                animation: rise auto linear backwards;
-                animation-timeline: view();
-                animation-range: entry entry 10rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            &::details-content {
-                transition: none;
-            }
-        }
+    /* The same tile at both densities keeps one grain per screen pixel. */
+    .grain {
+        inset: 0;
+        background-image: image-set(url('./assets/grain.png') 1x, url('./assets/grain.png') 2x);
     }
 }

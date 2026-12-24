@@ -12,16 +12,14 @@ export default function Contact() {
 
     return (
         <div id="contact" className="relative isolate bg-night text-cream">
-            <GrainGradient glows={contactGlows} grain={0.12} />
-            <div className="relative flex flex-col gap-[clamp(3.5rem,7vw,6.5rem)] px-gutter pt-section pb-8">
-                <section className="flex flex-wrap gap-x-16 gap-y-10">
-                    <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-5">
-                        <h2 className="text-heading">
-                            {sent ? contact.sent.title : contact.heading}
-                        </h2>
+            <GrainGradient glows={contactGlows} />
+            <div className="contact relative flex min-h-below-navbar flex-col px-gutter">
+                <section className="contact-columns my-auto">
+                    <div className="contact-intro">
+                        <h2>{sent ? contact.sent.title : contact.heading}</h2>
                         {!sent && <p className="max-w-100">{contact.lead}</p>}
                     </div>
-                    <div className="min-w-0 flex-[1_1_20rem] bg-cream p-[clamp(1.5rem,3.4vw,3rem)] text-ink">
+                    <div className="contact-card min-w-0 bg-cream text-ink">
                         {sent ? <ThankYou /> : <ContactForm onSent={() => setSent(true)} />}
                     </div>
                 </section>

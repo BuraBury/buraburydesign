@@ -42,12 +42,7 @@ export default function ContactForm({ onSent }: { onSent: () => void }) {
     }
 
     return (
-        <form
-            noValidate
-            onSubmit={submit}
-            onChange={updateErrors}
-            className="flex flex-col gap-6.5"
-        >
+        <form noValidate onSubmit={submit} onChange={updateErrors} className="contact-form">
             <InputField
                 label={contact.fields.name}
                 error={errors.name && contact.errors.name[errors.name]}
@@ -70,7 +65,6 @@ export default function ContactForm({ onSent }: { onSent: () => void }) {
                 label={contact.fields.message}
                 error={errors.message && contact.errors.message[errors.message]}
                 name="message"
-                rows={3}
                 required
             />
             <BotTrap />
@@ -78,7 +72,7 @@ export default function ContactForm({ onSent }: { onSent: () => void }) {
                 type="submit"
                 disabled={!hydrated}
                 aria-disabled={status === 'sending'}
-                className="min-h-13.5 cursor-pointer self-start bg-orange px-8.5 font-medium transition-colors hover:bg-ink hover:text-cream disabled:cursor-wait aria-disabled:cursor-wait"
+                className="form-send cursor-pointer self-start justify-self-start bg-orange px-8.5 font-medium transition-colors hover:bg-ink hover:text-cream disabled:cursor-wait aria-disabled:cursor-wait"
             >
                 {status === 'sending' ? contact.sending : contact.send}
             </button>
@@ -98,11 +92,14 @@ function ServiceChoices() {
     const { contact, services } = useTexts()
 
     return (
-        <fieldset className="min-w-0">
-            <legend className="mb-1.5 font-medium">{contact.fields.services}</legend>
+        <fieldset className="form-services min-w-0">
+            <legend className="font-medium">{contact.fields.services}</legend>
             <div className="flex flex-wrap gap-x-5">
                 {serviceIds.map((id) => (
-                    <label key={id} className="flex min-h-11 flex-[1_1_12.5rem] items-center gap-3">
+                    <label
+                        key={id}
+                        className="form-choice flex flex-[1_1_9.5rem] items-center gap-3 leading-tight"
+                    >
                         <input
                             type="checkbox"
                             name="service"

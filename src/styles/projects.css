@@ -1,0 +1,34 @@
+/* A link that lands here would otherwise measure the section while it is still lower down. */
+.projects:not(:target, :has(:target)) {
+    --rise-from: 8rem;
+
+    @variant motion-safe {
+        animation: rise 1.2s var(--ease-enter) 3s backwards;
+    }
+}
+
+/* On small screens the logo in the image gets its own side of the card, clear of the text. */
+.project-image {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    @media (width < 35.5rem) and (height < 44rem) {
+        height: 65%;
+        mask-image: linear-gradient(to top, transparent, black 20%);
+    }
+
+    @media (35.5rem <= width < 64rem) and (height < 44rem) {
+        left: 50%;
+        width: 50%;
+        mask-image: linear-gradient(to right, transparent, black 12%);
+    }
+}
+
+.project-text {
+    max-width: 25rem;
+
+    @media (40rem <= width < 64rem) and (height < 44rem) {
+        max-width: min(25rem, 43vw);
+    }
+}

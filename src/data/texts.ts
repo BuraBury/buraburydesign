@@ -1,6 +1,7 @@
 import { en } from './en.ts'
 import type { Language } from './languages.ts'
 import { pl } from './pl.ts'
+import type { ProjectId } from './projects.ts'
 import type { ServiceId } from './services.ts'
 
 type Project = { status: string; text: string; imageAlt: string }
@@ -14,18 +15,21 @@ export type Texts = {
         language: string
         projects: string
         services: string
+        about: string
         contact: string
     }
     hero: { tagline: string; lead: string }
-    projects: { heading: string; cloudea: Project; garnizen: Project }
-    services: { heading: string; items: Record<ServiceId, { name: string; text: string }> }
+    projects: { heading: string; items: Record<ProjectId, Project> }
+    services: {
+        heading: string
+        priceFrom: string
+        items: Record<ServiceId, { name: string; text: string }>
+    }
     about: {
         heading: string
         work: string
         life: string
         photoAlt: string
-        instagram: string
-        github: string
     }
     contact: {
         heading: string
@@ -41,7 +45,6 @@ export type Texts = {
         failed: string
         sent: { title: string; heading: string; text: string }
     }
-    footer: { mail: string; madeIn: string }
     notFound: { title: string; back: string }
 }
 
