@@ -1,0 +1,18 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "buraburydesign",
+    "main": "@tanstack/react-start/server-entry",
+    "compatibility_date": "2026-12-08",
+    "compatibility_flags": ["nodejs_compat"],
+    "ratelimits": [
+        {
+            "name": "CONTACT_RATE_LIMIT",
+            "namespace_id": "4301",
+            "simple": { "limit": 5, "period": 60 },
+        },
+    ],
+    "observability": { "enabled": true },
+    "routes": [{ "pattern": "bura-bury.dev", "custom_domain": true }],
+    "workers_dev": false,
+    "preview_urls": false,
+}

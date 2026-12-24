@@ -1,0 +1,86 @@
+import {
+    createMemoryHistory,
+    createRootRoute,
+    createRouter,
+    RouterProvider,
+} from '@tanstack/react-router'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { sendContactMessage } from '../lib/sendContactMessage.ts'
+import HomePage from './HomePage.tsx'
+
+vi.mock('../lib/sendContactMessage.ts', () => ({ sendContactMessage: vi.fn() }))
+
+const send = vi.mocked(sendContactMessage)
+
+beforeEach(() => {
+    send.mockReset()
+})
+
+async function openPage(path: string) {
+    const router = createRouter({
+        routeTree: createRootRoute({ component: HomePage, notFoundComponent: HomePage }),
+        history: createMemoryHistory({ initialEntries: [path] }),
+    })
+    render(<RouterProvider router={router as never} />)
+    await screen.findByRole('heading', { level: 1 })
+}
+
+const fill = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } })
+
+function fillInAndSend() {
+    fill('Your name', 'Anna Nowak')
+    fill('Email', 'anna@example.com')
+    fireEvent.click(screen.getByLabelText('Logo design'))
+    fill('Message', 'I need a logo')
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }))
+}
+
+it('sends the message and says thank you', async () => {
+    send.mockResolvedValue(undefined)
+    await openPage('/')
+    fillInAndSend()
+
+    expect(await screen.findByRole('heading', { name: 'Thank you' })).toHaveFocus()
+    expect(Object.fromEntries(send.mock.calls[0][0].data)).toEqual({
+        name: 'Anna Nowak',
+        email: 'anna@example.com',
+        service: 'logo',
+        message: 'I need a logo',
+        topic: '',
+    })
+})
+
+it('keeps the message and shows the email address when sending fails', async () => {
+    send.mockRejectedValue(new Error('offline'))
+    await openPage('/')
+    fillInAndSend()
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('paulina@example.com')
+    expect(screen.getByLabelText('Message')).toHaveValue('I need a logo')
+})
+
+it('is in Polish at /pl, and says in Polish what is missing', async () => {
+    await openPage('/pl')
+    fireEvent.click(screen.getByRole('button', { name: 'Wyślij wiadomość' }))
+
+    const name = screen.getByLabelText('Twoje imię')
+    expect(name).toHaveFocus()
+    expect(name).toHaveAccessibleDescription('Podaj swoje imię')
+    expect(send).not.toHaveBeenCalled()
+
+    fill('Twoje imię', 'Anna')
+    expect(name).toBeValid()
+})
+
+it('says while writing that the message is too long', async () => {
+    await openPage('/')
+    const message = screen.getByLabelText('Message')
+
+    fill('Message', 'word '.repeat(501))
+    expect(message).toHaveAccessibleDescription(/500 words/)
+
+    fill('Message', 'word '.repeat(500))
+    expect(message).toBeValid()
+})
