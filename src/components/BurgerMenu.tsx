@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { firstProjectLink } from '../data/projects.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import LanguageSwitcher from './LanguageSwitcher.tsx'
 import MenuButton from './MenuButton.tsx'
@@ -11,7 +12,12 @@ export default function BurgerMenu() {
     const { nav } = useTexts()
     const menu = useRef<HTMLDialogElement>(null)
     const [ignoresHover, setIgnoresHover] = useState(false)
-    const links = { '#projects': nav.projects, '#services': nav.services, '#contact': nav.contact }
+    const links = {
+        [firstProjectLink]: nav.projects,
+        '#services': nav.services,
+        '#about': nav.about,
+        '#contact': nav.contact,
+    }
     const open = () => {
         void loadItalic(Object.values(links).join(''))
         menu.current!.showModal()

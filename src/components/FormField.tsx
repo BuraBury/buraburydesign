@@ -3,7 +3,7 @@ import { useId, type ComponentProps } from 'react'
 type FieldProps = { label: string; error?: string }
 
 const control =
-    'min-h-12.5 w-full rounded-none border-b bg-transparent py-3 font-normal aria-invalid:border-error'
+    'form-control w-full rounded-none border-b bg-transparent font-normal aria-invalid:border-error'
 
 function useField({ label, error }: FieldProps) {
     const id = useId()

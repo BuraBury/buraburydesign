@@ -15,6 +15,7 @@ export const pl: Texts = {
         language: 'Język',
         projects: 'Projekty',
         services: 'Usługi',
+        about: 'O mnie',
         contact: 'Kontakt',
     },
     hero: {
@@ -22,48 +23,49 @@ export const pl: Texts = {
         lead: 'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
     },
     projects: {
-        heading: 'Moje projekty',
-        cloudea: {
-            status: 'Online',
-            text: 'Ceny, ładne paznokcie i rezerwacja w jednym miejscu. Dla studia paznokci w Zgorzelcu, po polsku i niemiecku.',
-            imageAlt: 'Strona główna Cloudea: ciemny owalny emblemat na perłowym tle',
-        },
-        garnizen: {
-            status: 'Już wkrótce',
-            text: 'Spokojny kącik w internecie dla gabinetu kosmetyki i terapii ciała w Gdańsku.',
-            imageAlt:
-                'Strona zapowiedzi Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',
+        heading: 'Projekty',
+        items: {
+            cloudea: {
+                status: 'Online',
+                text: 'Świetne pazy i rezerwacja online w jednym miejscu. Studio paznokci w Zgorzelcu.\nStrona po polsku i niemiecku.',
+                imageAlt: 'Strona główna Cloudea: ciemny owalny emblemat na perłowym tle',
+            },
+            garnizen: {
+                status: 'Już wkrótce',
+                text: 'Spokojny kącik w internecie dla gabinetu kosmetyki i terapii ciała w Gdańsku.',
+                imageAlt:
+                    'Strona zapowiedzi Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',
+            },
         },
     },
     services: {
         heading: 'Co mogę dla Ciebie zrobić?',
+        priceFrom: 'od',
         items: {
             logo: {
                 name: 'Projekt logo',
-                text: 'Rysuję Twoje logo od zera, po porządnej rozmowie o Tobie i Twoim stylu.',
+                text: 'Rozmawiamy o Twoich potrzebach i rysuję projekt Twojego logo. Poznaję Twój styl i dopracowuję produkt, który do Ciebie pasuje.',
             },
             brand: {
                 name: 'Brand book i identyfikacja',
-                text: 'Dobieram kolory i fonty, łapię klimat i zbieram wszystko w jednym prostym przewodniku. Mogę też zaprojektować pasujący cennik, karty podarunkowe i wizytówki.',
+                text: 'Ustalamy wspólnie kolorystykę, style tekstu, faktury i efekty, które oddadzą klimat Twojego brandu. Na koniec dostajesz prosty przewodnik, w którym wszystko jest zebrane i opisane w jednym miejscu. Dzięki spójnemu brandingowi Twoja firma wyróżni się na tle innych i zapadnie w pamięć.',
             },
             website: {
                 name: 'Strony internetowe',
-                text: 'Sama projektuję i koduję Twoją stronę, więc wszystko pasuje do Twojej marki, co do ostatniego przycisku. A kiedy strona już działa, nie znikam: pomagam ze zmianami i poprawkami.',
+                text: 'Jestem fullstack developerem z 10-letnim doświadczeniem komercyjnym. Sama zaprojektuję i napiszę Twoją stronę internetową. Dzięki temu wszystko będzie tak, jak chcesz, co do ostatniego przycisku. A kiedy strona będzie już działać, pomogę ze zmianami i poprawkami, support też mam w ofercie.',
             },
             social: {
                 name: 'Szablony do social mediów',
-                text: 'Projektuję posty i stories w Twoim stylu. Podmieniasz tylko zdjęcie i tekst, i wrzucasz.',
+                text: 'Projektuję też materiały do social mediów w Twoim stylu. Podmieniasz tylko zdjęcie i tekst, i wrzucasz.',
             },
         },
     },
     about: {
-        heading: 'Cześć, tu Paulina',
-        work: 'Tworzę strony internetowe i mam słabość do branży beauty. Ty robisz metamorfozy, a ja dbam o to, żeby w internecie wyglądały równie dobrze.',
-        life: 'Kiedy nie pracuję, surfuję. Kocham też psy, więc musisz mi wysłać zdjęcia swojego.',
+        heading: 'Cześć, jestem Paulina',
+        work: 'Od 10 lat zawodowo tworzę strony internetowe jako fullstack developerka. Mam słabość do branży beauty, a najbardziej lubię projekty w klimacie wellness.\nTy robisz metamorfozy, a ja dbam o to, żeby w internecie wyglądały równie dobrze.',
+        life: 'Po pracy surfuję i zachwycam się pieskami.',
         photoAlt:
             'Paulina w różowej czapce i okularach przeciwsłonecznych, na tle czerwonych kwiatów i nasłonecznionego kamiennego muru',
-        instagram: 'Obserwuj mnie na Instagramie',
-        github: 'Zobacz mój kod na GitHubie',
     },
     contact: {
         heading: 'Robimy coś razem?',
@@ -94,6 +96,5 @@ export const pl: Texts = {
             text: 'Odpiszę najszybciej, jak się da. Do usłyszenia.',
         },
     },
-    footer: { mail: 'mail', madeIn: 'Zrobione w Polsce' },
     notFound: { title: 'Nie ma takiej strony', back: 'Wróć na stronę główną' },
 }

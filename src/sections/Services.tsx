@@ -1,8 +1,8 @@
-import { serviceIds } from '../data/services.ts'
+import { serviceIds, startingPrices } from '../data/services.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
 export default function Services() {
-    const { heading, items } = useTexts().services
+    const { heading, priceFrom, items } = useTexts().services
 
     return (
         <section
@@ -13,12 +13,17 @@ export default function Services() {
             <div className="min-w-0 flex-[1.5_1_20rem] border-t">
                 {serviceIds.map((id) => (
                     <details key={id} name="services" className="group service border-b">
-                        <summary className="flex min-h-[clamp(4.25rem,6vw,5.5rem)] cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
+                        <summary className="flex min-h-service cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
                             <PlusIcon />
-                            <h3 className="text-service leading-[1.15]">{items[id].name}</h3>
+                            <h3 className="text-service">{items[id].name}</h3>
                         </summary>
                         <div className="min-h-0 overflow-hidden">
-                            <p className="max-w-130 pb-7 pl-11">{items[id].text}</p>
+                            <div className="flex max-w-130 flex-col gap-under-service pb-7 pl-11">
+                                <p>{items[id].text}</p>
+                                <p>
+                                    {priceFrom} {startingPrices[id]} PLN
+                                </p>
+                            </div>
                         </div>
                     </details>
                 ))}

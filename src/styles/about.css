@@ -1,0 +1,70 @@
+/* The sizes follow the screen height, so that the text always fits on one screen. */
+.about-text {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: min(1.75rem, 3svh);
+    padding: min(3rem, 4svh) var(--spacing-gutter);
+    font-size: clamp(0.8125rem, 2.2svh, var(--text-intro));
+    line-height: 1.55;
+
+    h2 {
+        font-size: min(var(--text-heading), 8.2cqi, 7svh);
+    }
+
+    p {
+        max-width: 32.5rem;
+        white-space: pre-line;
+    }
+
+    @media (height < 38rem) {
+        gap: 2.4svh;
+        padding-block: 3svh;
+        line-height: 1.45;
+    }
+
+    @media (height < 35rem) and (width >= 40rem) {
+        p {
+            max-width: none;
+        }
+    }
+}
+
+.about-emblem {
+    width: min(7rem, 12svh);
+    aspect-ratio: 1;
+}
+
+.about-photo {
+    width: 100%;
+
+    @media (orientation: landscape) {
+        width: min(100%, 0.75 * var(--spacing-below-navbar));
+        margin-inline: auto;
+    }
+}
+
+@media (width >= 40rem) and (height >= 35rem) and (aspect-ratio >= 5/4) {
+    .about {
+        display: flex;
+        flex-direction: row-reverse;
+        height: var(--spacing-below-navbar);
+    }
+
+    .about-photo {
+        width: auto;
+        height: 100%;
+        margin: 0;
+    }
+
+    .about-text {
+        flex: 1;
+        padding: min(9vw, 9svh) var(--spacing-gutter) min(var(--spacing-gutter), 5svh)
+            clamp(1.25rem, 5.1vw, 5.5rem);
+        font-size: clamp(0.8125rem, 2.3svh, var(--text-intro));
+    }
+
+    .about-emblem {
+        width: min(clamp(7rem, 12vw, 10rem), 16svh);
+    }
+}

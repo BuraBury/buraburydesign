@@ -11,33 +11,35 @@ export default function About() {
     const { about } = useTexts()
 
     return (
-        <section className="flex flex-wrap items-start">
+        <section id="about" className="about">
+            <div className="about-text">
+                <h2>{about.heading}</h2>
+                <p>{about.work}</p>
+                <p>{about.life}</p>
+                <div className="flex flex-1 items-start justify-between gap-x-6">
+                    <div className="flex gap-x-8">
+                        <a href={instagram} className={linkStyle}>
+                            Instagram
+                        </a>
+                        <a href={github} className={linkStyle}>
+                            GitHub
+                        </a>
+                    </div>
+                    <div className="about-emblem flex flex-none items-center justify-center self-end rounded-full bg-orange">
+                        <img src={emblem} alt="" className="w-3/5" />
+                    </div>
+                </div>
+            </div>
             <img
                 src={paulina}
                 srcSet={`${paulinaSmall} 800w, ${paulina} 1500w`}
-                sizes="(max-width: 880px) 100vw, 46vw"
+                sizes="(orientation: portrait) 100vw, 75vh"
                 alt={about.photoAlt}
                 width={1500}
                 height={2000}
                 loading="lazy"
-                className="min-w-0 flex-[1_1_27.5rem]"
+                className="about-photo"
             />
-            <div className="flex min-w-0 flex-[1.17_1_27.5rem] flex-col gap-7 self-stretch pt-[clamp(3rem,9vw,8.5rem)] pr-gutter pb-gutter pl-[clamp(1.25rem,5.1vw,5.5rem)]">
-                <h2 className="-mt-[0.14em] text-heading">{about.heading}</h2>
-                <p className="max-w-130 text-intro leading-[1.55]">{about.work}</p>
-                <p className="max-w-130 text-intro leading-[1.55]">{about.life}</p>
-                <div className="flex flex-wrap gap-x-8 gap-y-1">
-                    <a href={instagram} className={linkStyle}>
-                        {about.instagram}
-                    </a>
-                    <a href={github} className={linkStyle}>
-                        {about.github}
-                    </a>
-                </div>
-                <div className="mt-auto flex size-[clamp(7rem,12vw,10rem)] items-center justify-center self-end rounded-full bg-orange">
-                    <img src={emblem} alt="" className="w-3/5" />
-                </div>
-            </div>
         </section>
     )
 }

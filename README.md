@@ -24,8 +24,11 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | ------------------------- | ---------------------------------- |
 | Texts and page titles     | `src/data/en.ts`, `src/data/pl.ts` |
 | Links                     | `src/data/links.ts`                |
+| Starting prices           | `src/data/services.ts`             |
+| Projects                  | `src/data/projects.ts`             |
 | Page sections             | `src/sections`                     |
 | Colours, spacing and type | `src/index.css`                    |
+| Styles of one section     | `src/styles`                       |
 | Gradients                 | `src/data/glows.ts`                |
 
 `src/routeTree.gen.ts` is generated, so don't edit it.
@@ -34,7 +37,7 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 
 The form sends its messages from your Gmail address to the same address, with the visitor's address as the reply address. It needs two values:
 
-- `GMAIL_ADDRESS`: the Gmail address. The "mail" link in the footer also writes to it.
+- `GMAIL_ADDRESS`: the Gmail address. The form shows it when a message cannot be sent.
 - `GMAIL_APP_PASSWORD`: an [app password](https://myaccount.google.com/apppasswords). It stops working when the account's Google password changes.
 
 For development, copy `.env.example` to `.env` and fill both in. Never commit `.env`. The form then really sends emails.
@@ -46,7 +49,7 @@ npx wrangler secret put GMAIL_ADDRESS
 npx wrangler secret put GMAIL_APP_PASSWORD
 ```
 
-The build needs `GMAIL_ADDRESS` too, for the footer. If Cloudflare builds the site, add it under the Worker's build variables.
+The build needs `GMAIL_ADDRESS` too, for the message the form shows when sending fails. If Cloudflare builds the site, add it under the Worker's build variables.
 
 One visitor (for IPv6, one network) can send about five messages a minute; the limit is in `wrangler.jsonc`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs say why.
 

@@ -4,7 +4,7 @@ import {
     createRouter,
     RouterProvider,
 } from '@tanstack/react-router'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { sendContactMessage } from '../lib/sendContactMessage.ts'
 import HomePage from './HomePage.tsx'
@@ -85,4 +85,24 @@ it('says while writing that the message is too long', async () => {
 
     fill('Message', 'word '.repeat(500))
     expect(message).toBeValid()
+})
+
+it('leads every menu link to a place on the page', async () => {
+    await openPage('/')
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+
+    const links = within(screen.getByRole('navigation')).getAllByRole('link')
+    const targets = links.map((link) => link.getAttribute('href')!)
+    expect(targets).toEqual(['#cloudea', '#services', '#about', '#contact'])
+    for (const target of targets) expect(document.querySelector(target)).not.toBeNull()
+})
+
+it.each([
+    ['/', 'Website development', 'from 1500 PLN'],
+    ['/pl', 'Strony internetowe', 'od 1500 PLN'],
+])('shows at %s the starting price inside its service', async (path, service, price) => {
+    await openPage(path)
+    expect(screen.getByRole('heading', { name: service }).closest('details')).toHaveTextContent(
+        price,
+    )
 })
