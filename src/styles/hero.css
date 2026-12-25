@@ -34,6 +34,16 @@
     }
 }
 
+/* The padding leaves the emblem's own box, so the mask lies exactly over the emblem. */
+.emblem-shape {
+    padding: calc(var(--spacing-navbar) + 0.2 * var(--spacing-hero)) calc(100% / 6)
+        calc(0.2 * var(--spacing-hero));
+    mask-origin: content-box;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+
 /* The track reaches down to the end of the page, so the wordmark stays in the navbar all the way. */
 .wordmark-track {
     top: var(--wordmark-top);
