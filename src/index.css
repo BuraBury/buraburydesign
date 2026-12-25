@@ -50,7 +50,7 @@
     --spacing-hero-bottom: min(2rem, 4svh);
     --spacing-projects-top: min(clamp(3.5rem, 6vw, 5.5rem), 8svh);
     --spacing-hero: clamp(
-        2.5rem,
+        6.5rem,
         100svh - var(--spacing-navbar) - var(--spacing-hero-top) - var(--spacing-hero-gap) -
             var(--hero-text-height) - var(--spacing-hero-bottom) - var(--spacing-projects-top) -
             1.05 * var(--text-heading) - 1rem,
@@ -117,7 +117,8 @@
         --wordmark-docked: calc(
             var(--spacing-navbar) + var(--wordmark-top) - var(--navbar-wordmark-top)
         );
-        --hero-lead-height: calc(4 * 1.6rem + 0.875rem);
+        --hero-button-height: 4rem;
+        --hero-lead-height: calc(4 * 1.6rem + var(--hero-button-height) + 0.875rem);
         /* The hero shrinks by this so that the projects heading fits on the first screen. */
         --hero-text-height: calc(
             var(--text-wordmark--line-height) * var(--text-wordmark) + 1rem +

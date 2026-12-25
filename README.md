@@ -41,7 +41,7 @@ The security headers are set in both `public/_headers` and `src/server/withSecur
 
 The form sends its messages from your Gmail address to the same address, with the visitor's address as the reply address. It needs two values:
 
-- `GMAIL_ADDRESS`: the Gmail address. The form shows it when a message cannot be sent.
+- `GMAIL_ADDRESS`: the Gmail address. The contact section and the privacy policy show it.
 - `GMAIL_APP_PASSWORD`: an [app password](https://myaccount.google.com/apppasswords). It stops working when the account's Google password changes.
 
 For development, copy `.env.example` to `.env` and fill both in. Never commit `.env`. The form then really sends emails.
@@ -53,7 +53,7 @@ npx wrangler secret put GMAIL_ADDRESS
 npx wrangler secret put GMAIL_APP_PASSWORD
 ```
 
-The build needs `GMAIL_ADDRESS` too, for the message the form shows when sending fails. If Cloudflare builds the site, add it under the Worker's build variables.
+The build needs `GMAIL_ADDRESS` too, because the pages show the address. If Cloudflare builds the site, add it under the Worker's build variables.
 
 One visitor (for IPv6, one network) can send about five messages a minute; the limit is in `wrangler.jsonc`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs say why.
 

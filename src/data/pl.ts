@@ -1,3 +1,4 @@
+import { ownerName } from './links.ts'
 import type { Texts } from './texts.ts'
 
 export const pl: Texts = {
@@ -26,6 +27,7 @@ export const pl: Texts = {
         heading: 'Projekty',
         open: 'Zobacz projekt',
         next: 'Następny projekt',
+        contactPrompt: 'Podoba Ci się?',
         pause: 'Zatrzymaj film',
         play: 'Odtwórz film',
         gradients: {
@@ -105,6 +107,7 @@ export const pl: Texts = {
             'Paulina w różowej czapce i okularach przeciwsłonecznych, na tle czerwonych kwiatów i nasłonecznionego kamiennego muru',
     },
     contact: {
+        invite: 'Opowiedz o swoim projekcie',
         heading: 'Robimy coś razem?',
         lead: 'Na start wystarczy luźny pomysł.',
         fields: {
@@ -132,6 +135,39 @@ export const pl: Texts = {
             heading: 'Mam Twojego maila!',
             text: 'Odpiszę najszybciej, jak się da. Do usłyszenia.',
         },
+    },
+    privacy: {
+        link: 'Prywatność',
+        title: 'Polityka prywatności',
+        description: 'Co dzieje się z Twoimi danymi, kiedy piszesz do mnie przez tę stronę.',
+        updated: 'Ostatnia aktualizacja: 25 grudnia 2026',
+        controller: `Nazywam się ${ownerName} i prowadzę BuraBury design. Jestem administratorką danych osobowych, które wysyłasz mi przez tę stronę. W ich sprawie napisz na`,
+        sections: [
+            {
+                heading: 'Jakie dane zbieram',
+                text: 'Kiedy korzystasz z formularza, dostaję Twoje imię, adres e-mail, zaznaczone usługi i treść wiadomości. Podanie danych jest dobrowolne, ale bez imienia, e-maila i wiadomości nie mogę odpisać.\nFormularz używa też przez chwilę Twojego adresu IP, żeby nikt nie wysyłał zbyt wielu wiadomości naraz. Adres IP nie jest dołączany do wiadomości.',
+            },
+            {
+                heading: 'Po co mi one',
+                text: 'Używam Twoich danych, żeby Ci odpisać i, jeśli chcesz, przygotować ofertę. Podstawą prawną są działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz mój prawnie uzasadniony interes, czyli odpowiadanie na wiadomości i ochrona formularza przed nadużyciami (art. 6 ust. 1 lit. f RODO).\nNie wysyłam newsletterów, nie sprzedaję danych i nie podejmuję wobec Ciebie zautomatyzowanych decyzji.',
+            },
+            {
+                heading: 'Kto pomaga mi je przetwarzać',
+                text: 'Strona działa na serwerach Cloudflare, a wiadomości trafiają do mojej skrzynki Gmail, którą prowadzi Google. Obie firmy mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych, z zabezpieczeniami wymaganymi przez RODO.',
+            },
+            {
+                heading: 'Jak długo je przechowuję',
+                text: 'Przechowuję Twoją wiadomość tak długo, jak potrzebuję jej, żeby odpisać i porozmawiać o projekcie. Jeśli zaczniemy współpracę, dane wymagane przez prawo, na przykład podatkowe, przechowuję tak długo, jak ono nakazuje.',
+            },
+            {
+                heading: 'Twoje prawa',
+                text: 'Możesz poprosić o kopię swoich danych, ich poprawienie, usunięcie, ograniczenie przetwarzania lub przeniesienie. Możesz też sprzeciwić się ich przetwarzaniu. Wystarczy mail.\nJeśli uważasz, że przetwarzam Twoje dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (UODO).',
+            },
+            {
+                heading: 'Pliki cookie',
+                text: 'Nie zapisuję na tej stronie plików cookie i nie korzystam z narzędzi analitycznych.',
+            },
+        ],
     },
     notFound: { title: 'Nie ma takiej strony', back: 'Wróć na stronę główną' },
 }

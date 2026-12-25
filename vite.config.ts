@@ -10,6 +10,8 @@ import pkg from './package.json' with { type: 'json' }
 const routes = rootRoute('__root.tsx', [
     index('home.tsx'),
     route('/pl', 'home-pl.tsx'),
+    route('/privacy', 'privacy.tsx'),
+    route('/pl/privacy', 'privacy-pl.tsx'),
     route('/projects/$project', 'project.tsx'),
     route('/pl/projects/$project', 'project-pl.tsx'),
 ])
