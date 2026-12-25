@@ -2,6 +2,8 @@
 .hero-frame {
     --hero-enter-height: calc(100lvh + 5rem);
     --hero-enter: 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.4s backwards;
+    --hero-frame-height: calc(var(--spacing-navbar) + var(--spacing-hero));
+    height: var(--hero-frame-height);
 
     @variant motion-safe {
         .glows {
@@ -9,11 +11,9 @@
         }
 
         .grain {
-            inset: calc(-1 * var(--spacing-navbar)) 0 auto;
-            height: max(var(--hero-enter-height), var(--spacing-navbar) + var(--spacing-hero));
-            clip-path: inset(
-                var(--spacing-navbar) 0 calc(100% - var(--spacing-navbar) - var(--spacing-hero))
-            );
+            inset: 0 0 auto;
+            height: max(var(--hero-enter-height), var(--hero-frame-height));
+            clip-path: inset(0 0 calc(100% - var(--hero-frame-height)));
         }
     }
 
@@ -32,6 +32,16 @@
             animation: hero-emblem-enter var(--hero-enter);
         }
     }
+}
+
+/* The padding leaves the emblem's own box, so the mask lies exactly over the emblem. */
+.emblem-shape {
+    padding: calc(var(--spacing-navbar) + 0.2 * var(--spacing-hero)) calc(100% / 6)
+        calc(0.2 * var(--spacing-hero));
+    mask-origin: content-box;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
 }
 
 /* The track reaches down to the end of the page, so the wordmark stays in the navbar all the way. */
@@ -61,6 +71,43 @@
     }
 }
 
+.navbar {
+    background: var(--color-cream);
+}
+
+/* See-through over the gradient. The cream then rises together with the gradient's bottom edge. */
+.navbar[data-over-hero] {
+    --enter: none;
+    --edge-at-text: calc(var(--spacing-hero) + var(--spacing-navbar) / 2);
+
+    @variant plays-intro {
+        --enter: navbar-enter 0.8s ease-out 2.2s backwards;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        background: none;
+        animation:
+            var(--enter),
+            navbar-text-darken linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range:
+            normal,
+            calc(var(--edge-at-text) - 0.5rem) calc(var(--edge-at-text) + 0.5rem);
+
+        &::before {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            transform-origin: bottom;
+            background: var(--color-cream);
+            content: '';
+            animation: navbar-cream-rise linear both;
+            animation-timeline: scroll(root);
+            animation-range: var(--spacing-hero) calc(var(--spacing-hero) + var(--spacing-navbar));
+        }
+    }
+}
+
 .navbar::after {
     position: absolute;
     inset: auto 0 0;
@@ -72,18 +119,24 @@
     visibility: hidden;
 
     @supports (animation-timeline: scroll()) {
-        animation: navbar-line-show step-end both;
+        animation: show-once-docked step-end both;
         animation-timeline: scroll(root);
         animation-range: calc(var(--wordmark-docked) - 1px) var(--wordmark-docked);
     }
 }
 
-.navbar-tagline {
+/* The hero's own wordmark docks here, so the link only has to be clickable. */
+.navbar[data-over-hero] .navbar-wordmark {
     @variant motion-safe {
         @supports (animation-timeline: scroll()) {
-            animation: tagline-leave linear both;
+            visibility: hidden;
+            animation: show-once-docked step-end both;
             animation-timeline: scroll(root);
-            animation-range: calc(var(--wordmark-docked) - 6rem) calc(var(--wordmark-docked) - 2rem);
+            animation-range: calc(var(--wordmark-docked) - 1px) var(--wordmark-docked);
+
+            span {
+                visibility: hidden;
+            }
         }
     }
 }
@@ -105,8 +158,7 @@
 
 @keyframes hero-glows-enter {
     from {
-        translate: 0 calc(-1 * var(--spacing-navbar));
-        scale: 1 tan(atan2(var(--hero-enter-height), var(--spacing-hero)));
+        scale: 1 tan(atan2(var(--hero-enter-height), var(--hero-frame-height)));
     }
 }
 
@@ -122,6 +174,24 @@
     }
 }
 
+@keyframes navbar-enter {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes navbar-text-darken {
+    from {
+        color: var(--color-cream);
+    }
+}
+
+@keyframes navbar-cream-rise {
+    from {
+        scale: 1 0;
+    }
+}
+
 @keyframes hero-letter-enter {
     from {
         translate: 0 1.3em;
@@ -134,15 +204,8 @@
     }
 }
 
-@keyframes navbar-line-show {
+@keyframes show-once-docked {
     to {
         visibility: visible;
-    }
-}
-
-@keyframes tagline-leave {
-    to {
-        translate: 0 -0.75rem;
-        opacity: 0;
     }
 }

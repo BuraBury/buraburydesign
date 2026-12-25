@@ -9,7 +9,7 @@
 
 @custom-variant contact-split (@media (width >= 55rem) and (height >= 35rem));
 
-/* From here on, the centred links clear the tagline. */
+/* From here on, the centred links clear the wordmark. */
 @custom-variant wide-navbar (@media (width >= 52rem));
 
 @custom-variant short (@media (height < 38rem));

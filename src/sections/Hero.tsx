@@ -2,6 +2,7 @@ import { useLocation } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 import emblem from '../assets/emblem.svg'
 import ButtonLink from '../components/ButtonLink.tsx'
+import DarkLinksOverEmblem from '../components/DarkLinksOverEmblem.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import { sectionLink } from '../data/addresses.ts'
 import { heroGlows } from '../data/glows.ts'
@@ -18,13 +19,14 @@ export default function Hero() {
 
     return (
         <section className="flex flex-col overflow-x-clip gap-hero-gap px-gutter pb-hero-bottom">
-            <div className="hero-frame relative -mx-gutter flex h-hero items-center justify-center">
+            <div className="hero-frame relative -mx-gutter -mt-navbar flex items-center pt-navbar justify-center">
                 <GrainGradient glows={heroGlows} moving />
                 <img
                     src={emblem}
                     alt=""
                     className="hero-emblem relative h-3/5 max-w-2/3 object-contain"
                 />
+                <DarkLinksOverEmblem />
             </div>
             <div className="wordmark-track pointer-events-none absolute inset-x-gutter bottom-0 z-11">
                 <h1 aria-label={wordmark} className={`hero-wordmark ${wordmarkStyle}`}>

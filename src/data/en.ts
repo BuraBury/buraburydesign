@@ -19,7 +19,6 @@ export const en: Texts = {
         contact: 'Contact',
     },
     hero: {
-        tagline: 'Brand and web design',
         lead: 'Logos, branding, websites and social media templates for those who make the world more beautiful.',
         invite: 'Say hi!',
     },
@@ -45,7 +44,7 @@ export const en: Texts = {
                 text: 'Pretty nails and online booking, all in one place. A nail studio in Zgorzelec.\nWebsite in Polish and German.',
                 imageAlt: 'Cloudea home page: a dark oval emblem on a pearl background',
                 description:
-                    'The logo combines the letter C with the shape of a nail. Its elements bring to mind strokes of nail polish.',
+                    'The logo combines the letter C with the shape of a nail. Its elements bring to mind strokes of nail polish. The website is in Polish and German. Appointments can be booked online through the website.',
                 scope: ['Logo', 'Brand book', 'Website', 'Social media templates'],
                 gallery: {
                     emblem: 'Dark oval Cloudea emblem on a pearl background',
@@ -65,7 +64,8 @@ export const en: Texts = {
                 text: 'A calm little corner of the internet for a beauty and body-therapy studio in Gdańsk.',
                 imageAlt:
                     'Garnizen holding page: the white Garnizen logo on a grainy garnet and copper gradient',
-                description: 'Modern web page design, highly responsive and sophisticated.',
+                description:
+                    'Modern web page design, highly responsive and sophisticated. The website design matches the interior of the salon. Its colours and graphic elements echo the walls and the boards on the ceiling.',
                 scope: ['Website'],
                 gallery: {
                     hero: 'First screen of the Garnizen website: the white logo on a grainy garnet and copper gradient',
