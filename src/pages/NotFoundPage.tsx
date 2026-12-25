@@ -7,10 +7,10 @@ export default function NotFoundPage() {
 
     return (
         <main className="grid min-h-svh place-content-center gap-6 p-gutter text-center">
-            <h1 className="text-heading">{notFound.title}</h1>
+            <h1 className="headline text-heading">{notFound.title}</h1>
             <a
                 href={addressOf('home', useLanguage())}
-                className="font-medium underline underline-offset-6"
+                className="font-normal underline underline-offset-6"
             >
                 {notFound.back}
             </a>

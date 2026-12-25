@@ -33,6 +33,12 @@
     }
 }
 
+@utility headline {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
 @theme {
     --color-*: initial;
     --color-cream: #f4ecdd;
@@ -44,11 +50,11 @@
     --color-violet: #b58fdb;
     --color-error: #a3260b;
 
-    --font-sans: 'DM Mono', monospace;
-    --font-wordmark: Belleza, Optima, sans-serif;
+    --font-sans: Lexend, sans-serif;
+    --font-display: Phudu, sans-serif;
     --font-garnizen: 'Cormorant Garamond', serif;
 
-    --text-wordmark: min(22vw, clamp(4.75rem, 14vw, 13.5rem));
+    --text-wordmark: min(18vw, clamp(3.9rem, 11.5vw, 11rem));
     --text-wordmark--line-height: 0.95;
     --text-heading: clamp(1.75rem, 3.6vw, 3.25rem);
     --text-menu: clamp(2.5rem, 7vw, 5.5rem);
@@ -61,12 +67,10 @@
     --spacing-navbar: 4.75rem;
     --spacing-hero-gap: min(1.5rem, 3svh);
     --spacing-hero-bottom: min(2rem, 4svh);
-    --spacing-projects-top: min(clamp(3.5rem, 6vw, 5.5rem), 8svh);
     --spacing-hero: clamp(
         6.5rem,
         100svh - var(--spacing-navbar) - var(--spacing-hero-gap) - var(--hero-text-height) -
-            var(--spacing-hero-bottom) - var(--spacing-projects-top) - 1.05 * var(--text-heading) -
-            1rem,
+            var(--spacing-hero-bottom) - 3rem,
         clamp(25rem, 35vw, 33.75rem)
     );
     --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
@@ -82,6 +86,7 @@
 
     --animate-wobble: wobble 0.8s ease-out;
     --animate-bounce-back: bounce-back 0.9s;
+    --animate-land: land 0.6s;
 
     @keyframes wobble {
         18% {
@@ -121,6 +126,23 @@
         89% {
             translate: -4%;
             rotate: -4.5deg;
+            animation-timing-function: ease-in;
+        }
+    }
+
+    @keyframes land {
+        0%,
+        65%,
+        100% {
+            translate: 0;
+            animation-timing-function: ease-out;
+        }
+        35% {
+            translate: 0 -12%;
+            animation-timing-function: ease-in;
+        }
+        82% {
+            translate: 0 -3%;
             animation-timing-function: ease-in;
         }
     }
@@ -175,7 +197,7 @@
         );
         --hero-button-height: 4rem;
         --hero-lead-height: calc(4 * 1.6rem + var(--hero-button-height) + 0.875rem);
-        /* The hero shrinks by this so that the projects heading fits on the first screen. */
+        /* The hero shrinks by this so that the first project peeks in on the first screen. */
         --hero-text-height: calc(
             var(--text-wordmark--line-height) * var(--text-wordmark) + 1rem +
                 var(--hero-lead-height)
@@ -189,7 +211,7 @@
         }
 
         @media (height < 30rem) {
-            --text-wordmark: min(14vw, 16svh);
+            --text-wordmark: min(11.5vw, 13svh);
         }
     }
 
@@ -207,13 +229,15 @@
         overflow-anchor: none;
         background: var(--color-cream);
         color: var(--color-ink);
+        font-weight: 300;
         line-height: 1.6;
     }
 
     h1,
     h2,
     h3 {
-        letter-spacing: -0.04em;
+        font-weight: 400;
+        letter-spacing: -0.02em;
         line-height: 1.05;
     }
 

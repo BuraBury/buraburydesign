@@ -46,7 +46,7 @@
         @supports (animation-timeline: scroll()) {
             position: sticky;
             top: var(--navbar-wordmark-top);
-            transform-origin: 0.07em 0;
+            transform-origin: 0.04em 0;
             animation: wordmark-dock linear both;
             animation-timeline: scroll(root);
             animation-range: 0px var(--wordmark-docked);

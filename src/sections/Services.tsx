@@ -9,7 +9,7 @@ export default function Services() {
             id="services"
             className="flex flex-wrap gap-x-16 gap-y-8 bg-paper px-gutter py-section"
         >
-            <h2 className="flex-[1_1_18.75rem] text-heading">{heading}</h2>
+            <h2 className="flex-[1_1_18.75rem] headline text-heading">{heading}</h2>
             <div className="min-w-0 flex-[1.5_1_20rem] border-t">
                 {serviceIds.map((id) => (
                     <details key={id} name="services" className="group service rising border-b">

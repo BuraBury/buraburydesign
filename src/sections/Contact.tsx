@@ -17,7 +17,7 @@ export default function Contact() {
             <div className="contact relative flex min-h-below-navbar flex-col px-gutter">
                 <section className="contact-columns my-auto">
                     <div className="contact-intro">
-                        <h2>{sent ? contact.sent.title : contact.heading}</h2>
+                        <h2 className="headline">{sent ? contact.sent.title : contact.heading}</h2>
                         {!sent && <p className="max-w-100">{contact.lead}</p>}
                         <EmailLink className="leading-snug" />
                     </div>

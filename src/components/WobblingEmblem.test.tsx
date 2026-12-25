@@ -20,16 +20,17 @@ class FakeIntersectionObserver {
 }
 
 const scrollIntoView = () => act(() => notify?.([{ isIntersecting: true }]))
+const scrollPast = () => act(() => notify?.([{ isIntersecting: false }]))
 // React listens for the prefixed event, because jsdom has no AnimationEvent.
 const endAnimation = () => fireEvent(circle(), new Event('webkitAnimationEnd', { bubbles: true }))
-const rollAnimationEnds = (elapsedTime: number) =>
+const fireFallEvent = (type: string, elapsedTime: number) =>
     fireEvent(
         circle().parentElement!,
-        Object.assign(new Event('webkitAnimationEnd', { bubbles: true }), {
-            animationName: 'roll-away',
-            elapsedTime,
-        }),
+        Object.assign(new Event(type, { bubbles: true }), { animationName: 'fall', elapsedTime }),
     )
+const leavesItsPlace = () => fireFallEvent('webkitAnimationStart', 0)
+const landsOnTheEdge = () => fireFallEvent('webkitAnimationEnd', 1)
+const comesBack = () => fireFallEvent('webkitAnimationEnd', 0)
 const circle = () => screen.getByAltText('').parentElement!
 
 beforeEach(() => {
@@ -63,11 +64,34 @@ it('stays still when the visitor scrolls past it or follows another link', () =>
     expect(circle()).not.toHaveAttribute('data-wobbling')
 })
 
-it('bounces once it has rolled back to its place, but not once it has rolled away', () => {
-    rollAnimationEnds(1)
+it('bounces softly where it lands, and fully once it is back in its place', () => {
+    const emblem = circle().parentElement!.parentElement!
+
+    leavesItsPlace()
+    landsOnTheEdge()
+    expect(emblem).toHaveAttribute('data-landing')
     expect(circle()).not.toHaveAttribute('data-bouncing')
-    rollAnimationEnds(0)
-    expect(circle()).toHaveAttribute('data-bouncing')
     endAnimation()
+    expect(emblem).not.toHaveAttribute('data-landing')
+
+    comesBack()
+    expect(circle()).toHaveAttribute('data-bouncing')
+    expect(emblem).not.toHaveAttribute('data-landing')
+})
+
+it('stops bouncing as soon as it leaves its place again', () => {
+    comesBack()
+    leavesItsPlace()
     expect(circle()).not.toHaveAttribute('data-bouncing')
+})
+
+it('rests while the contact link scrolls past it, and moves again afterwards', () => {
+    const rollingEmblem = circle().parentElement!
+
+    fireEvent.click(screen.getByText('Contact'))
+    scrollPast()
+    scrollIntoView()
+    expect(rollingEmblem).toHaveAttribute('data-resting')
+    scrollPast()
+    expect(rollingEmblem).not.toHaveAttribute('data-resting')
 })

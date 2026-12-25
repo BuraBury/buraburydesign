@@ -105,7 +105,7 @@ it.each([
 
 it.each([
     ['/', 'Say hi!', 'Privacy', '/privacy'],
-    ['/pl', 'Powiedz cześć!', 'Prywatność', '/pl/privacy'],
+    ['/pl', 'Porozmawiajmy', 'Prywatność', '/pl/privacy'],
 ])(
     'leads at %s to the contact form, the email address and the privacy policy',
     async (path, invite, privacy, privacyPath) => {

@@ -4,6 +4,7 @@ import { addressOf } from '../data/addresses.ts'
 import type { Language } from '../data/languages.ts'
 import { galleries, type ProjectId } from '../data/projects.ts'
 import { texts } from '../data/texts.ts'
+import { bindSingleLetters } from '../lib/bindSingleLetters.ts'
 import { renderAtPath } from '../test/renderAtPath.tsx'
 import ProjectGallery from './ProjectGallery.tsx'
 
@@ -27,7 +28,7 @@ it.each<[ProjectId, Language]>([
     ['garnizen', 'pl'],
 ])('shows every %s item in order, labelled in "%s"', async (id, language) => {
     const gallery = await openGallery(id, language)
-    const { play, items } = texts[language].projects
+    const { play, items } = bindSingleLetters(texts[language].projects)
     const labels: Record<string, string> = items[id].gallery
 
     const expected = galleries[id].map((item) =>

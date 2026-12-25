@@ -3,7 +3,7 @@ import { useId, type ComponentProps } from 'react'
 type FieldProps = { label: string; error?: string }
 
 const control =
-    'form-control w-full rounded-none border-b bg-transparent font-normal focus-visible:shadow-[0_1px] focus-visible:outline-transparent aria-invalid:border-error aria-invalid:shadow-error'
+    'form-control w-full rounded-none border-b bg-transparent font-light focus-visible:shadow-[0_1px] focus-visible:outline-transparent aria-invalid:border-error aria-invalid:shadow-error'
 
 function useField({ label, error }: FieldProps) {
     const id = useId()
@@ -16,7 +16,7 @@ function useField({ label, error }: FieldProps) {
             'aria-describedby': error && errorId,
         },
         labelElement: (
-            <label htmlFor={id} className="font-medium">
+            <label htmlFor={id} className="font-normal">
                 {label}
             </label>
         ),

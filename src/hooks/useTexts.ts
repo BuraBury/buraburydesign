@@ -1,4 +1,7 @@
 import { texts } from '../data/texts.ts'
+import { bindSingleLetters } from '../lib/bindSingleLetters.ts'
 import { useLanguage } from './useLanguage.ts'
 
-export const useTexts = () => texts[useLanguage()]
+const pageTexts = bindSingleLetters(texts)
+
+export const useTexts = () => pageTexts[useLanguage()]

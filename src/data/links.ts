@@ -1,4 +1,5 @@
 export const wordmark = 'BuraBury'
+export const spacedWordmark = 'Bura Bury'
 export const siteName = `${wordmark} design`
 export const ownerName = 'Paulina Bury'
 export const siteUrl = 'https://bura-bury.dev'

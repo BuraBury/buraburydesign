@@ -1,90 +1,97 @@
-/* The sizes follow the screen height, so that the text always fits on one screen. */
-.about-text {
-    view-timeline: --about-text;
+/* The sizes follow the screen height, so that the section fits on one screen. */
+.about {
+    --padding: min(3rem, 4svh);
+    --emblem-size: min(clamp(3rem, 14vw, 10rem), 16svh);
+    view-timeline: --about;
     view-timeline-inset: var(--spacing-navbar) 0px;
-    container-type: inline-size;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: min(1.75rem, 3svh);
-    padding: min(3rem, 4svh) var(--spacing-gutter);
-    font-size: clamp(0.8125rem, 2.2svh, var(--text-intro));
+    align-items: center;
+    justify-content: center;
+    min-height: var(--spacing-below-navbar);
+    padding: var(--padding) var(--spacing-gutter) max(var(--padding), var(--emblem-size) / 2);
+    text-align: center;
+}
+
+/* Cropped at the bottom, so that the heading does not cover the black clothes. */
+.about-photo {
+    height: max(38svh, 11rem);
+    width: auto;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: top;
+
+    @variant compact-narrow {
+        height: 34svh;
+    }
+}
+
+.about-heading {
+    position: relative;
+    margin-top: -0.36em;
+    font-size: clamp(2.5rem, min(8vw, 14svh), 10rem);
+    line-height: 0.92;
+    text-wrap: balance;
+}
+
+.about-text {
+    display: grid;
+    gap: 0.75em;
+    max-width: 38rem;
+    margin-block: min(1.75rem, 3svh) min(1rem, 1.5svh);
+    font-size: clamp(0.875rem, 2.2svh, var(--text-intro));
     line-height: 1.55;
-
-    h2 {
-        font-size: min(var(--text-heading), 8.2cqi, 7svh);
-    }
-
-    p {
-        max-width: 32.5rem;
-        white-space: pre-line;
-    }
-
-    @variant short {
-        gap: 2.4svh;
-        padding-block: 3svh;
-        line-height: 1.45;
-    }
-
-    @variant compact-wide {
-        p {
-            max-width: none;
-        }
-    }
+    white-space: pre-line;
+    text-wrap: pretty;
 }
 
 .about-emblem {
-    --size: min(7rem, 12svh);
+    --way-down: calc(var(--padding) + var(--emblem-size) / 2);
     --way-out: calc(100vw - var(--spacing-gutter));
-    width: var(--size);
+    /* Shorter than the fall, so that the circle outpaces the page and never seems to turn back. */
+    --landing: calc(4px + 0.6 * var(--way-down));
+    width: var(--emblem-size);
     aspect-ratio: 1;
+    position: absolute;
+    right: var(--spacing-gutter);
+    bottom: var(--padding);
+}
 
+.rolling-emblem:not([data-resting]) {
     @variant motion-safe {
         @supports (animation-timeline: view()) {
-            animation: roll-away ease-in both;
-            animation-timeline: --about-text;
-            animation-range: exit 6% exit 70%;
+            animation:
+                fall linear both,
+                roll-away cubic-bezier(0.4, 0.15, 1, 1) forwards;
+            animation-timeline: --about;
+            animation-range:
+                exit 4px exit var(--landing),
+                exit var(--landing) exit 75%;
         }
     }
 }
 
-/* The turn matches the distance, so that the circle rolls instead of sliding. */
+/* Falls onto the edge of the section, then rolls below the links. Each turn matches the distance. */
+@keyframes fall {
+    50% {
+        translate: calc(-0.2 * var(--emblem-size)) calc(0.4 * var(--way-down));
+        rotate: -0.4rad;
+    }
+    100% {
+        translate: calc(-0.5 * var(--emblem-size)) var(--way-down);
+        rotate: -1rad;
+    }
+}
+
 @keyframes roll-away {
+    from {
+        translate: calc(-0.5 * var(--emblem-size)) var(--way-down);
+        rotate: -1rad;
+    }
     to {
-        translate: calc(-1 * var(--way-out));
-        rotate: calc(-2rad * tan(atan2(var(--way-out), var(--size))));
-    }
-}
-
-.about-photo {
-    width: 100%;
-
-    @media (orientation: landscape) {
-        width: min(100%, 0.75 * var(--spacing-below-navbar));
-        margin-inline: auto;
-    }
-}
-
-@media (width >= 40rem) and (height >= 35rem) and (aspect-ratio >= 5/4) {
-    .about {
-        display: flex;
-        flex-direction: row-reverse;
-        height: var(--spacing-below-navbar);
-    }
-
-    .about-photo {
-        width: auto;
-        height: 100%;
-        margin: 0;
-    }
-
-    .about-text {
-        flex: 1;
-        padding: min(9vw, 9svh) var(--spacing-gutter) min(var(--spacing-gutter), 5svh)
-            clamp(1.25rem, 5.1vw, 5.5rem);
-        font-size: clamp(0.8125rem, 2.3svh, var(--text-intro));
-    }
-
-    .about-emblem {
-        --size: min(clamp(7rem, 12vw, 10rem), 16svh);
+        translate: calc(-1 * var(--way-out)) var(--way-down);
+        rotate: calc(-2rad * tan(atan2(var(--way-out), var(--emblem-size))));
     }
 }
