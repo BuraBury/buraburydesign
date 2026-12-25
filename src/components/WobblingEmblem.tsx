@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type AnimationEvent } from 'react'
 import emblem from '../assets/emblem.svg'
 
-const visibleEnoughToWobble = 0.5
+// The circle's corner is down here once the page has scrolled to the section.
+const bottomOfScreen = '-70% 0px 0px'
 
 // The page the visitor comes from first has to slide away.
 const pauseAfterPageChange = 400
@@ -20,26 +21,29 @@ const isInPlace = (element: Element) => !parseFloat(getComputedStyle(element).tr
 
 export default function WobblingEmblem() {
     const circle = useRef<HTMLDivElement>(null)
-    const [move, setMove] = useState<'wobble' | 'bounce' | 'land'>()
+    const [move, setMove] = useState<'bounce' | 'land'>()
     const [resting, setResting] = useState(false)
 
     useEffect(() => {
         let observer: IntersectionObserver | undefined
-        const wobbleOnceVisible = () => {
+        const bounceOnArrival = () => {
+            setResting(true)
+            setMove(undefined)
             observer?.disconnect()
             observer = new IntersectionObserver(
                 (entries) => {
                     if (!entries.at(-1)?.isIntersecting) return
                     observer?.disconnect()
-                    setMove('wobble')
+                    setMove('bounce')
                 },
-                { threshold: visibleEnoughToWobble },
+                { rootMargin: bottomOfScreen, threshold: 0.5 },
             )
             observer.observe(circle.current!)
         }
         const restUntilPassed = () => {
             let seen = false
             setResting(true)
+            setMove(undefined)
             observer?.disconnect()
             observer = new IntersectionObserver(
                 (entries) => {
@@ -55,15 +59,11 @@ export default function WobblingEmblem() {
             observer.observe(circle.current!)
         }
         const onClick = ({ target }: MouseEvent) => {
-            if (!isInPlace(circle.current!)) return
-            if (isLinkTo('about', target)) {
-                setResting(false)
-                wobbleOnceVisible()
-            }
-            if (isLinkTo('contact', target)) restUntilPassed()
+            if (isLinkTo('about', target)) bounceOnArrival()
+            if (isLinkTo('contact', target) && isInPlace(circle.current!)) restUntilPassed()
         }
         const arrival = arrivedAtAbout()
-            ? setTimeout(wobbleOnceVisible, pauseAfterPageChange)
+            ? setTimeout(bounceOnArrival, pauseAfterPageChange)
             : undefined
         addEventListener('click', onClick)
         return () => {
@@ -79,6 +79,7 @@ export default function WobblingEmblem() {
 
     const onAnimationEnd = ({ animationName, elapsedTime }: AnimationEvent) => {
         if (animationName === 'roll-away') return
+        if (animationName === 'bounce-back') setResting(false)
         if (animationName !== 'fall') return setMove(undefined)
         // An animation that ends at its very start has been scrolled backwards.
         const isBackInPlace = elapsedTime === 0
@@ -98,9 +99,8 @@ export default function WobblingEmblem() {
                 className="rolling-emblem group size-full rounded-full"
             >
                 <div
-                    data-wobbling={move === 'wobble' || undefined}
                     data-bouncing={move === 'bounce' || undefined}
-                    className="flex size-full items-center justify-center rounded-full bg-orange transition-colors group-hover:bg-violet motion-safe:group-hover:animate-wobble motion-safe:data-bouncing:animate-bounce-back motion-safe:data-wobbling:animate-wobble"
+                    className="flex size-full items-center justify-center rounded-full bg-orange transition-colors group-hover:bg-violet motion-safe:group-hover:animate-wobble motion-safe:data-bouncing:animate-bounce-back"
                 >
                     <img
                         src={emblem}
