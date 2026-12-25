@@ -25,6 +25,71 @@
     }
 }
 
+/* Sized like artwork that covers the card, so that the logo keeps its place in it. */
+.project-logo {
+    --unit: max(100cqw / 1000, 100cqh / 1430);
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+
+    @media (width > 40rem) {
+        --unit: max(100cqw / 1800, 100cqh / 1200);
+    }
+
+    @media (width >= 80rem) {
+        --unit: max(100cqw / 2420, 100cqh / 1512);
+    }
+}
+
+.cloudea-emblem {
+    top: calc(50cqh - 346 * var(--unit));
+    height: calc(383 * var(--unit));
+
+    @media (width > 40rem) {
+        top: calc(50cqh - 444 * var(--unit));
+        height: calc(576 * var(--unit));
+    }
+
+    @media (width >= 80rem) {
+        top: calc(50cqh - 288 * var(--unit));
+    }
+}
+
+.garnizen-logo {
+    top: calc(50cqh - 225 * var(--unit));
+    width: calc(600 * var(--unit));
+    font-size: calc(55 * var(--unit));
+
+    p {
+        margin-top: 1.8em;
+    }
+
+    @media (width > 40rem) {
+        top: calc(50cqh - 253 * var(--unit));
+        width: calc(829 * var(--unit));
+        font-size: calc(60 * var(--unit));
+
+        p {
+            margin-top: 1em;
+        }
+    }
+
+    @media (width >= 80rem) {
+        top: calc(50cqh - 328 * var(--unit));
+        width: calc(1114 * var(--unit));
+        font-size: calc(73 * var(--unit));
+    }
+}
+
+.garnizen-still {
+    background:
+        radial-gradient(40% 57% at 74% 69%, #171615ad, transparent),
+        radial-gradient(37% 58% at 97% 90%, #b78e8aa8, transparent),
+        radial-gradient(59% 79% at 6% 80%, #b97858, transparent),
+        radial-gradient(45% 65% at 96% 2%, #b78e8a9e, transparent),
+        radial-gradient(59% 66% at 43% 1%, #743c3c, transparent), #3d1918;
+}
+
 .project-text {
     max-width: 25rem;
 

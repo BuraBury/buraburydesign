@@ -26,6 +26,7 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | Links                     | `src/data/links.ts`                |
 | Starting prices           | `src/data/services.ts`             |
 | Projects and their images | `src/data/projects.ts`             |
+| Moving card backgrounds   | `src/shaders`                      |
 | Page sections             | `src/sections`                     |
 | Colours, spacing and type | `src/index.css`                    |
 | Styles of one section     | `src/styles`                       |
