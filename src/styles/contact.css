@@ -37,7 +37,7 @@
     --card-padding: clamp(1rem, 3.4vw, 3rem);
     padding: min(var(--card-padding), 3svh) var(--card-padding);
 
-    @media (height < 38rem) {
+    @variant short {
         padding-block: 2svh;
     }
 }
@@ -47,7 +47,7 @@
     gap: min(1.625rem, 1.8svh) 1.25rem;
     line-height: 1.35;
 
-    @media (width < 40rem) and (height < 44rem) {
+    @variant compact-narrow {
         grid-template-columns: 1fr 1fr;
 
         > :nth-child(n + 3) {
@@ -55,7 +55,7 @@
         }
     }
 
-    @media (width >= 40rem) and (height < 35rem) {
+    @variant compact-wide {
         grid-template-columns: 1fr 1fr;
         grid-auto-flow: column;
         grid-template-rows: repeat(3, auto);
@@ -82,12 +82,12 @@
     height: clamp(1.75rem, 6.5svh, 3.125rem);
 
     &:is(textarea) {
-        height: clamp(2rem, 10.5svh, 6.25rem);
+        height: clamp(2rem, 7.5svh, 6.25rem);
         min-height: 2rem;
         padding-block: 0.25rem;
 
         @media (height < 44rem) {
-            height: max(2rem, 8svh);
+            height: max(2rem, 6.5svh);
         }
     }
 }

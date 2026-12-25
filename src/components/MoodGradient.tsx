@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 import grainImage from '../assets/projects/garnizen-grain.svg'
-import { artboard, drifts, type GarnizenGradient } from '../data/garnizenGradients.ts'
+import { artboard, type Drift, type GarnizenGradient } from '../data/garnizenGradients.ts'
 
 const scaled = (value: number) => `${(value / artboard.width) * 100}cqw`
 
-const driftStyle = ({ x, y, scale, seconds }: (typeof drifts)[number]) =>
+const driftStyle = ({ x, y, scale, seconds }: Drift) =>
     ({
         '--drift-x': scaled(x),
         '--drift-y': scaled(y),
@@ -20,7 +20,7 @@ export default function MoodGradient({ gradient }: { gradient: GarnizenGradient 
             className="@container relative isolate aspect-4/5 overflow-hidden"
             style={{ background: ground, color: text }}
         >
-            {glows.map(({ color, left, top, width, height, blur, opacity }, index) => (
+            {glows.map(({ color, left, top, width, height, blur, opacity, drift }) => (
                 <div
                     key={color}
                     aria-hidden="true"
@@ -33,7 +33,7 @@ export default function MoodGradient({ gradient }: { gradient: GarnizenGradient 
                         background: color,
                         filter: `blur(${scaled(blur)})`,
                         opacity,
-                        ...driftStyle(drifts[index]),
+                        ...driftStyle(drift),
                     }}
                 />
             ))}

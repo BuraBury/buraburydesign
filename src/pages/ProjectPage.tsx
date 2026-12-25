@@ -1,14 +1,15 @@
 import Arrow from '../components/Arrow.tsx'
 import LoopingVideo from '../components/LoopingVideo.tsx'
 import {
-    findProject,
+    galleries,
+    getProject,
     projectAfter,
     projectPath,
-    type GalleryItem,
     type ProjectId,
 } from '../data/projects.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
+import ContactPrompt from '../sections/ContactPrompt.tsx'
 import Footer from '../sections/Footer.tsx'
 import GarnizenGradients from '../sections/GarnizenGradients.tsx'
 import Navbar from '../sections/Navbar.tsx'
@@ -20,13 +21,11 @@ const shapes = {
     strip: 'aspect-10/3 sm:col-span-2',
 }
 
-export default function ProjectPage({ id }: { id: ProjectId }) {
+export default function ProjectPage<Id extends ProjectId>({ id }: { id: Id }) {
     const language = useLanguage()
     const texts = useTexts().projects
-    const { status, description, scope } = texts.items[id]
-    const { name, domain, ...project } = findProject(id)!
-    const gallery: readonly GalleryItem[] = project.gallery
-    const labels: Record<string, string> = texts.items[id].gallery
+    const { status, description, scope, gallery: labels } = texts.items[id]
+    const { name, domain } = getProject(id)
 
     return (
         <>
@@ -52,30 +51,35 @@ export default function ProjectPage({ id }: { id: ProjectId }) {
                     </div>
                 </header>
                 <div className="grid grid-flow-dense gap-y-3 sm:grid-cols-2">
-                    {gallery.map(({ id: item, src, shape = 'tall', isVideo, isOnRight }) => {
-                        const className = `rising ${shapes[shape]} ${isOnRight ? 'sm:col-start-2' : ''}`
-                        return isVideo ? (
-                            <LoopingVideo
-                                key={item}
-                                src={src}
-                                label={labels[item]}
-                                className={className}
-                            />
-                        ) : (
-                            <img
-                                key={item}
-                                src={src}
-                                alt={labels[item]}
-                                loading="lazy"
-                                className={`w-full object-cover ${className}`}
-                            />
-                        )
-                    })}
+                    {galleries[id].map(
+                        ({ id: item, src, shape = 'tall', isVideo, isOnRight }, index) => {
+                            const isFirst = index === 0
+                            const className = `rising ${shapes[shape]} ${isOnRight ? 'sm:col-start-2' : ''}`
+                            return isVideo ? (
+                                <LoopingVideo
+                                    key={item}
+                                    src={src}
+                                    label={labels[item]}
+                                    className={className}
+                                />
+                            ) : (
+                                <img
+                                    key={item}
+                                    src={src}
+                                    alt={labels[item]}
+                                    loading={isFirst ? 'eager' : 'lazy'}
+                                    fetchPriority={isFirst ? 'high' : 'auto'}
+                                    className={`w-full object-cover ${className}`}
+                                />
+                            )
+                        },
+                    )}
                 </div>
                 {id === 'garnizen' && <GarnizenGradients />}
+                <ContactPrompt />
                 <a
                     href={projectPath(projectAfter(id), language)}
-                    className="group mt-12 mb-16 ml-auto flex min-h-11 w-fit items-center gap-3 border px-4 text-sm font-medium transition-colors hover:bg-ink hover:text-cream"
+                    className="group mt-8 mb-16 ml-auto flex min-h-11 w-fit items-center gap-3 border px-4 text-sm font-medium transition-colors hover:bg-ink hover:text-cream"
                 >
                     {texts.next}
                     <Arrow />

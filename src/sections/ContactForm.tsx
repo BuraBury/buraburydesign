@@ -1,7 +1,7 @@
 import { useHydrated } from '@tanstack/react-router'
 import { useState, type ChangeEvent, type SubmitEvent } from 'react'
+import EmailLink from '../components/EmailLink.tsx'
 import { InputField, TextAreaField } from '../components/FormField.tsx'
-import { email } from '../data/links.ts'
 import { serviceIds } from '../data/services.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import { findErrors, isTooLong, maxLengths, type FieldErrors } from '../lib/contactMessage.ts'
@@ -78,10 +78,7 @@ export default function ContactForm({ onSent }: { onSent: () => void }) {
             </button>
             {status === 'failed' && (
                 <p role="alert">
-                    {contact.failed}{' '}
-                    <a href={`mailto:${email}`} className="font-medium underline">
-                        {email}
-                    </a>
+                    {contact.failed} <EmailLink />
                 </p>
             )}
         </form>

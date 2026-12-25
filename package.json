@@ -1,7 +1,7 @@
 {
     "name": "buraburydesign",
     "private": true,
-    "version": "1.4.0",
+    "version": "1.5.0",
     "type": "module",
     "packageManager": "npm@11.21.3",
     "devEngines": {
@@ -28,6 +28,7 @@
         "deploy": "npm run build && wrangler deploy",
         "lint": "oxlint --deny-warnings",
         "typecheck": "tsc",
+        "types:worker": "wrangler types src/worker-configuration.d.ts --include-runtime false --include-main-module false",
         "preview": "vite preview",
         "test": "vitest run",
         "test:watch": "vitest",

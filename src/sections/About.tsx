@@ -1,4 +1,5 @@
 import emblem from '../assets/emblem.svg'
+import paulinaMedium from '../assets/paulina-medium.webp'
 import paulinaSmall from '../assets/paulina-small.webp'
 import paulina from '../assets/paulina.webp'
 import { github, instagram } from '../data/links.ts'
@@ -32,7 +33,7 @@ export default function About() {
             </div>
             <img
                 src={paulina}
-                srcSet={`${paulinaSmall} 800w, ${paulina} 1500w`}
+                srcSet={`${paulinaSmall} 800w, ${paulinaMedium} 1100w, ${paulina} 1500w`}
                 sizes="(orientation: portrait) 100vw, 75vh"
                 alt={about.photoAlt}
                 width={1500}

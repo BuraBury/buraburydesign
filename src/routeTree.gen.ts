@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as homeRouteImport } from './routes/home'
 import { Route as homePlRouteImport } from './routes/home-pl'
+import { Route as privacyRouteImport } from './routes/privacy'
+import { Route as privacyPlRouteImport } from './routes/privacy-pl'
 import { Route as projectRouteImport } from './routes/project'
 import { Route as projectPlRouteImport } from './routes/project-pl'
 
@@ -22,6 +24,16 @@ const homeRoute = homeRouteImport.update({
 const homePlRoute = homePlRouteImport.update({
   id: '/pl',
   path: '/pl',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const privacyRoute = privacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const privacyPlRoute = privacyPlRouteImport.update({
+  id: '/pl/privacy',
+  path: '/pl/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const projectRoute = projectRouteImport.update({
@@ -38,12 +50,16 @@ const projectPlRoute = projectPlRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof homeRoute
   '/pl': typeof homePlRoute
+  '/privacy': typeof privacyRoute
+  '/pl/privacy': typeof privacyPlRoute
   '/projects/$project': typeof projectRoute
   '/pl/projects/$project': typeof projectPlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof homeRoute
   '/pl': typeof homePlRoute
+  '/privacy': typeof privacyRoute
+  '/pl/privacy': typeof privacyPlRoute
   '/projects/$project': typeof projectRoute
   '/pl/projects/$project': typeof projectPlRoute
 }
@@ -51,20 +67,43 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof homeRoute
   '/pl': typeof homePlRoute
+  '/privacy': typeof privacyRoute
+  '/pl/privacy': typeof privacyPlRoute
   '/projects/$project': typeof projectRoute
   '/pl/projects/$project': typeof projectPlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pl' | '/projects/$project' | '/pl/projects/$project'
+  fullPaths:
+    | '/'
+    | '/pl'
+    | '/privacy'
+    | '/pl/privacy'
+    | '/projects/$project'
+    | '/pl/projects/$project'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pl' | '/projects/$project' | '/pl/projects/$project'
-  id: '__root__' | '/' | '/pl' | '/projects/$project' | '/pl/projects/$project'
+  to:
+    | '/'
+    | '/pl'
+    | '/privacy'
+    | '/pl/privacy'
+    | '/projects/$project'
+    | '/pl/projects/$project'
+  id:
+    | '__root__'
+    | '/'
+    | '/pl'
+    | '/privacy'
+    | '/pl/privacy'
+    | '/projects/$project'
+    | '/pl/projects/$project'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   homeRoute: typeof homeRoute
   homePlRoute: typeof homePlRoute
+  privacyRoute: typeof privacyRoute
+  privacyPlRoute: typeof privacyPlRoute
   projectRoute: typeof projectRoute
   projectPlRoute: typeof projectPlRoute
 }
@@ -83,6 +122,20 @@ declare module '@tanstack/react-router' {
       path: '/pl'
       fullPath: '/pl'
       preLoaderRoute: typeof homePlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof privacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl/privacy': {
+      id: '/pl/privacy'
+      path: '/pl/privacy'
+      fullPath: '/pl/privacy'
+      preLoaderRoute: typeof privacyPlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/$project': {
@@ -105,6 +158,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   homeRoute: homeRoute,
   homePlRoute: homePlRoute,
+  privacyRoute: privacyRoute,
+  privacyPlRoute: privacyPlRoute,
   projectRoute: projectRoute,
   projectPlRoute: projectPlRoute,
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EmailLink from '../components/EmailLink.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import { contactGlows } from '../data/glows.ts'
 import { useTexts } from '../hooks/useTexts.ts'
@@ -18,6 +19,7 @@ export default function Contact() {
                     <div className="contact-intro">
                         <h2>{sent ? contact.sent.title : contact.heading}</h2>
                         {!sent && <p className="max-w-100">{contact.lead}</p>}
+                        <EmailLink className="leading-snug" />
                     </div>
                     <div className="contact-card min-w-0 bg-cream text-ink">
                         {sent ? <ThankYou /> : <ContactForm onSent={() => setSent(true)} />}
