@@ -1,5 +1,4 @@
-// Static files get the same headers from public/_headers, so change both together.
-const securityHeaders = {
+export const securityHeaders = {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Content-Security-Policy': "frame-ancestors 'none'",
