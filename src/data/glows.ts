@@ -14,6 +14,7 @@ export const heroGlows: Glow[] = [
     { left: -14, top: 62, width: 46, height: 56, color: '#4a3560', blur: 70, opacity: 0.8 },
     { left: 68, top: 60, width: 46, height: 56, color: '#3a3022', blur: 60 },
     { left: 58, top: 88, width: 28, height: 26, color: '#ee5a1c', blur: 55, opacity: 0.9 },
+    { left: -8, top: -16, width: 24, height: 38, color: '#d42a1e', blur: 50, opacity: 0.8 },
 ]
 
 export const contactGlows: Glow[] = [

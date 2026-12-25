@@ -9,7 +9,7 @@ export default function Projects() {
 
     return (
         <section id="projects" className="projects pt-projects-top">
-            <h2 className="px-gutter pb-[clamp(1.75rem,3vw,2.75rem)] text-heading">
+            <h2 className="px-gutter pb-[clamp(1.75rem,3vw,2.75rem)] text-center text-heading">
                 <a href={firstProjectLink}>{heading}</a>
             </h2>
             {projects.map((project) => (
