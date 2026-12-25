@@ -37,7 +37,7 @@ export const projects = [
         name: 'Garnizen',
         domain: 'garnizen.com',
         className:
-            'bg-[#3d1918] text-cream [--shade:rgb(34_13_12/92%),rgb(34_13_12/75%)_55%,rgb(34_13_12/0%)_120%]',
+            'bg-[#3d1918] text-cream [--shade:rgb(34_13_12/92%),rgb(34_13_12/72%)_55%,rgb(34_13_12/0%)]',
     },
 ] as const satisfies readonly ProjectDetails[]
 
