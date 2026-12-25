@@ -16,9 +16,7 @@ export default function GarnizenGradients() {
                     <li key={gradient.id} className="rising grid grid-cols-2 gap-3 sm:block">
                         <MoodGradient gradient={gradient} />
                         <div className="sm:mt-3">
-                            <h3 className="font-medium tracking-normal">
-                                {items[gradient.id].name}
-                            </h3>
+                            <h3 className="tracking-normal">{items[gradient.id].name}</h3>
                             <p className="mt-1">{items[gradient.id].colours}</p>
                         </div>
                     </li>

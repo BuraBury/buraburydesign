@@ -1,10 +1,10 @@
-import '@fontsource/belleza/latin-400.css'
-import belleza from '@fontsource/belleza/files/belleza-latin-400-normal.woff2?url'
-import '@fontsource/dm-mono/400.css'
-import '@fontsource/dm-mono/400-italic.css'
-import '@fontsource/dm-mono/500.css'
-import dmMono from '@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2?url'
-import dmMonoMedium from '@fontsource/dm-mono/files/dm-mono-latin-500-normal.woff2?url'
+import '@fontsource/lexend/300.css'
+import '@fontsource/lexend/400.css'
+import lexendLight from '@fontsource/lexend/files/lexend-latin-300-normal.woff2?url'
+import lexend from '@fontsource/lexend/files/lexend-latin-400-normal.woff2?url'
+import '@fontsource/phudu/latin-900.css'
+import '@fontsource/phudu/latin-ext-900.css'
+import phudu from '@fontsource/phudu/files/phudu-latin-900-normal.woff2?url'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { languageOf } from '../data/languages.ts'
@@ -74,7 +74,7 @@ export const Route = createRootRoute({
             { title: notFoundTitle(matches.at(-1)!.pathname) },
         ],
         links: [
-            ...[belleza, dmMono, dmMonoMedium].map(preloadFont),
+            ...[phudu, lexend, lexendLight].map(preloadFont),
             { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon.png' },
             { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/icon.svg' },
             { rel: 'apple-touch-icon', href: '/icon.png' },

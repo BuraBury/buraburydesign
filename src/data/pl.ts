@@ -22,7 +22,7 @@ export const pl: Texts = {
     hero: {
         tagline: 'Branding i strony',
         lead: 'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
-        invite: 'Powiedz cześć!',
+        invite: 'Porozmawiajmy',
     },
     projects: {
         heading: 'projekty',
@@ -43,7 +43,7 @@ export const pl: Texts = {
         items: {
             cloudea: {
                 status: 'Online',
-                text: 'Świetne pazy i rezerwacja online w jednym miejscu. Studio paznokci w Zgorzelcu.\nStrona po polsku i niemiecku.',
+                text: 'Śliczne paznokcie i rezerwacja online w jednym miejscu. Studio paznokci w Zgorzelcu.\nStrona po polsku i niemiecku.',
                 imageAlt: 'Strona główna Cloudea: ciemny owalny emblemat na perłowym tle',
                 description:
                     'Logo łączy w sobie literę C oraz kształt paznokcia. Elementy przywodzą na myśl smugi lakieru do paznokci.',
@@ -103,7 +103,7 @@ export const pl: Texts = {
     },
     about: {
         heading: 'Cześć, jestem Paulina',
-        work: 'Od 10 lat zawodowo tworzę strony internetowe jako fullstack developerka. Mam słabość do branży beauty, a najbardziej lubię projekty w klimacie wellness.\nTy robisz metamorfozy, a ja dbam o to, żeby w internecie wyglądały równie dobrze.',
+        work: 'Stoję za studiem projektowym bura.bury. Dopasowuję się do potrzeb każdego klienta i mam jeden cel: najlepszy branding, projekt i wdrożenie strony, jakie można mieć.\nSpecjalizuję się w branży beauty.',
         life: 'Po pracy surfuję i zachwycam się pieskami.',
         photoAlt:
             'Paulina w różowej czapce i okularach przeciwsłonecznych, na tle czerwonych kwiatów i nasłonecznionego kamiennego muru',

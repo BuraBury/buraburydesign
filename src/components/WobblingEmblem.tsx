@@ -6,8 +6,10 @@ const visibleEnoughToWobble = 0.5
 // The page the visitor comes from first has to slide away.
 const pauseAfterPageChange = 400
 
-const isLinkToAbout = (target: EventTarget | null) =>
-    target instanceof Element && target.closest('a[href="#about"]') !== null
+const belowNavbar = '-10% 0px 0px'
+
+const isLinkTo = (section: 'about' | 'contact', target: EventTarget | null) =>
+    target instanceof Element && target.closest(`a[href="#${section}"]`) !== null
 
 const arrivedAtAbout = () => {
     const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
@@ -16,13 +18,10 @@ const arrivedAtAbout = () => {
 
 const isInPlace = (element: Element) => !parseFloat(getComputedStyle(element).translate)
 
-// An animation that ends at its very start has been scrolled backwards.
-const hasRolledBack = ({ animationName, elapsedTime }: AnimationEvent) =>
-    animationName === 'roll-away' && elapsedTime === 0
-
 export default function WobblingEmblem() {
     const circle = useRef<HTMLDivElement>(null)
-    const [move, setMove] = useState<'wobble' | 'bounce'>()
+    const [move, setMove] = useState<'wobble' | 'bounce' | 'land'>()
+    const [resting, setResting] = useState(false)
 
     useEffect(() => {
         let observer: IntersectionObserver | undefined
@@ -38,8 +37,30 @@ export default function WobblingEmblem() {
             )
             observer.observe(circle.current!)
         }
+        const restUntilPassed = () => {
+            let seen = false
+            setResting(true)
+            observer?.disconnect()
+            observer = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries.at(-1)!.isIntersecting
+                    if (seen && !visible) {
+                        observer?.disconnect()
+                        setResting(false)
+                    }
+                    seen ||= visible
+                },
+                { rootMargin: belowNavbar },
+            )
+            observer.observe(circle.current!)
+        }
         const onClick = ({ target }: MouseEvent) => {
-            if (isLinkToAbout(target) && isInPlace(circle.current!)) wobbleOnceVisible()
+            if (!isInPlace(circle.current!)) return
+            if (isLinkTo('about', target)) {
+                setResting(false)
+                wobbleOnceVisible()
+            }
+            if (isLinkTo('contact', target)) restUntilPassed()
         }
         const arrival = arrivedAtAbout()
             ? setTimeout(wobbleOnceVisible, pauseAfterPageChange)
@@ -52,25 +73,41 @@ export default function WobblingEmblem() {
         }
     }, [])
 
+    const onAnimationStart = ({ animationName }: AnimationEvent) => {
+        if (animationName === 'fall') setMove(undefined)
+    }
+
+    const onAnimationEnd = ({ animationName, elapsedTime }: AnimationEvent) => {
+        if (animationName === 'roll-away') return
+        if (animationName !== 'fall') return setMove(undefined)
+        // An animation that ends at its very start has been scrolled backwards.
+        const isBackInPlace = elapsedTime === 0
+        setMove((current) => current ?? (isBackInPlace ? 'bounce' : 'land'))
+    }
+
     return (
         <div
-            ref={circle}
-            onAnimationEnd={(event) => {
-                if (hasRolledBack(event)) setMove((current) => current ?? 'bounce')
-            }}
-            className="about-emblem group flex-none self-end rounded-full"
+            data-landing={move === 'land' || undefined}
+            onAnimationStart={onAnimationStart}
+            onAnimationEnd={onAnimationEnd}
+            className="about-emblem motion-safe:data-landing:animate-land"
         >
             <div
-                data-wobbling={move === 'wobble' || undefined}
-                data-bouncing={move === 'bounce' || undefined}
-                onAnimationEnd={() => setMove(undefined)}
-                className="flex size-full items-center justify-center rounded-full bg-orange transition-colors group-hover:bg-violet motion-safe:group-hover:animate-wobble motion-safe:data-bouncing:animate-bounce-back motion-safe:data-wobbling:animate-wobble"
+                ref={circle}
+                data-resting={resting || undefined}
+                className="rolling-emblem group size-full rounded-full"
             >
-                <img
-                    src={emblem}
-                    alt=""
-                    className="w-3/5 transition-[filter] group-hover:brightness-0"
-                />
+                <div
+                    data-wobbling={move === 'wobble' || undefined}
+                    data-bouncing={move === 'bounce' || undefined}
+                    className="flex size-full items-center justify-center rounded-full bg-orange transition-colors group-hover:bg-violet motion-safe:group-hover:animate-wobble motion-safe:data-bouncing:animate-bounce-back motion-safe:data-wobbling:animate-wobble"
+                >
+                    <img
+                        src={emblem}
+                        alt=""
+                        className="w-3/5 transition-[filter] group-hover:brightness-0"
+                    />
+                </div>
             </div>
         </div>
     )

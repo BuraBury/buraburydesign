@@ -17,7 +17,7 @@ const column =
 export default function ProjectPage({ id }: { id: ProjectId }) {
     const language = useLanguage()
     const texts = useTexts().projects
-    const { status, description, scope } = texts.items[id]
+    const { description, scope } = texts.items[id]
     const { name, domain } = getProject(id)
 
     return (
@@ -25,19 +25,18 @@ export default function ProjectPage({ id }: { id: ProjectId }) {
             <Navbar />
             <main className="subpage">
                 <div className={column}>
-                    <header className="grid gap-x-8 gap-y-4 py-6 text-sm md:grid-cols-[1fr_2fr_auto]">
+                    <header className="grid gap-x-8 gap-y-4 py-6 text-sm max-md:grid-cols-[1fr_minmax(min-content,1fr)] max-md:grid-rows-[auto_1fr] max-md:gap-x-5 md:grid-cols-[1fr_2fr_auto]">
                         <h1 className="text-service">{name}</h1>
-                        <p className="max-w-150">{description}</p>
-                        <div className="md:w-50">
-                            <ul>
+                        <p className="max-w-150 self-end">{description}</p>
+                        <div className="flex flex-col max-md:col-start-2 max-md:row-span-2 max-md:row-start-1 md:w-50">
+                            <ul className="mb-9">
                                 {scope.map((item) => (
                                     <li key={item}>{item}</li>
                                 ))}
                             </ul>
-                            <p className="mt-4">{status}</p>
                             <a
                                 href={`https://${domain}`}
-                                className="group flex min-h-11 items-center justify-between gap-4 border-b font-medium"
+                                className="group mt-auto mb-1.25 flex min-h-11 items-center justify-between gap-2 border-b font-normal whitespace-nowrap"
                             >
                                 {domain}
                                 <Arrow />
@@ -46,18 +45,18 @@ export default function ProjectPage({ id }: { id: ProjectId }) {
                     </header>
                     <ProjectGallery id={id} />
                     {id === 'garnizen' && <GarnizenGradients />}
+                    <a
+                        href={addressOf(projectAfter(id), language)}
+                        className="group mt-10 ml-auto flex min-h-11 w-50 items-center justify-between gap-4 border-b text-sm font-normal"
+                    >
+                        {texts.next}
+                        <Arrow />
+                    </a>
                 </div>
                 <div className="relative isolate mt-16 bg-night text-cream">
                     <GrainGradient glows={contactGlows} />
-                    <div className={`${column} relative pt-6 pb-8`}>
+                    <div className={`${column} relative grid gap-10 pt-6 pb-8`}>
                         <ContactPrompt />
-                        <a
-                            href={addressOf(projectAfter(id), language)}
-                            className="group mt-8 mb-16 ml-auto flex min-h-11 w-fit items-center gap-3 border border-cream px-4 text-sm font-medium transition-colors hover:bg-cream hover:text-ink"
-                        >
-                            {texts.next}
-                            <Arrow />
-                        </a>
                         <Footer />
                     </div>
                 </div>

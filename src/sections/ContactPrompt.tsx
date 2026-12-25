@@ -10,7 +10,7 @@ export default function ContactPrompt() {
     return (
         <section className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-b py-10">
             <div>
-                <h2 className="text-project">{projects.contactPrompt}</h2>
+                <h2 className="headline text-project">{projects.contactPrompt}</h2>
                 <p className="mt-3">{contact.lead}</p>
             </div>
             <ButtonLink

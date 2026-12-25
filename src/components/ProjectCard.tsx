@@ -33,7 +33,7 @@ export default function ProjectCard(props: Props) {
                 <a
                     href={href}
                     aria-label={`${linkLabel}: ${name}`}
-                    className="group mt-2.5 flex min-h-12 w-70 max-w-full items-center justify-between border-t font-medium"
+                    className="group mt-2.5 flex min-h-12 w-70 max-w-full items-center justify-between border-t font-normal"
                 >
                     {linkLabel}
                     <Arrow />
