@@ -33,6 +33,36 @@ html:has(.subpage) {
     animation: slide-down var(--slide);
 }
 
+html:active-view-transition-type(next-project, previous-project) {
+    --from: 100% 0;
+    --to: -100% 0;
+
+    &::view-transition-new(subpage) {
+        animation: slide-from var(--slide);
+    }
+
+    &::view-transition-old(subpage) {
+        animation: slide-to var(--slide);
+    }
+}
+
+html:active-view-transition-type(previous-project) {
+    --from: -100% 0;
+    --to: 100% 0;
+}
+
+@keyframes slide-from {
+    from {
+        translate: var(--from);
+    }
+}
+
+@keyframes slide-to {
+    to {
+        translate: var(--to);
+    }
+}
+
 @keyframes slide-up {
     from {
         translate: 0 100%;

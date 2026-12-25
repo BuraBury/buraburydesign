@@ -2,7 +2,8 @@ import { languageOf, languages, type Language } from './languages.ts'
 import { projects, type ProjectId } from './projects.ts'
 
 export type Place = 'home' | 'privacy' | ProjectId
-type Section = 'projects' | 'services' | 'about' | 'contact'
+export const sections = ['projects', 'services', 'about', 'contact'] as const
+type Section = (typeof sections)[number]
 
 export const addressOf = (place: Place, language: Language) =>
     withPrefix(unprefixedPath(place), language)

@@ -1,23 +1,14 @@
-import { useLocation } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
-import { sectionLink } from '../data/addresses.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import LanguageSwitcher from './LanguageSwitcher.tsx'
 import MenuButton from './MenuButton.tsx'
-
-const sections = ['projects', 'services', 'about', 'contact'] as const
-
-// Without this, a link would vanish on its first hover until the italic font arrives.
-const loadItalic = (text: string) =>
-    document.fonts.load('italic 1em "DM Mono"', text).catch(() => {})
+import SectionLinks from './SectionLinks.tsx'
 
 export default function BurgerMenu() {
     const { nav } = useTexts()
-    const { pathname } = useLocation()
     const menu = useRef<HTMLDialogElement>(null)
     const [ignoresHover, setIgnoresHover] = useState(false)
     const open = () => {
-        void loadItalic(sections.map((section) => nav[section]).join(''))
         menu.current!.showModal()
         menu.current!.focus()
     }
@@ -25,11 +16,13 @@ export default function BurgerMenu() {
 
     return (
         <div
-            className="burger-menu"
+            className="burger-menu wide-navbar:absolute"
             data-ignores-hover={ignoresHover || undefined}
             onPointerEnter={() => setIgnoresHover(false)}
         >
-            <MenuButton label={nav.open} onClick={open} />
+            <div className="wide-navbar:hidden">
+                <MenuButton label={nav.open} onClick={open} />
+            </div>
             <dialog
                 ref={menu}
                 aria-label={nav.label}
@@ -41,16 +34,7 @@ export default function BurgerMenu() {
                     <MenuButton label={nav.close} onClick={close} />
                 </div>
                 <nav className="my-auto flex flex-col items-start py-8 text-menu leading-tight tracking-[-0.04em]">
-                    {sections.map((section) => (
-                        <a
-                            key={section}
-                            href={sectionLink(section, pathname)}
-                            onClick={close}
-                            className="liquid-link py-2 pr-[0.15em] hover:italic"
-                        >
-                            {nav[section]}
-                        </a>
-                    ))}
+                    <SectionLinks className="liquid-link py-2 pr-[0.15em]" onClick={close} />
                 </nav>
                 <LanguageSwitcher />
             </dialog>
