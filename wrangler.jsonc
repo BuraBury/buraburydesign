@@ -12,6 +12,7 @@
             "simple": { "limit": 5, "period": 60 },
         },
     ],
+    "secrets": { "required": ["GMAIL_ADDRESS", "GMAIL_APP_PASSWORD"] },
     "observability": { "enabled": true },
     "routes": [{ "pattern": "bura-bury.dev", "custom_domain": true }],
     "workers_dev": false,

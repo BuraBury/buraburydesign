@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://bura-bury.dev/sitemap.xml

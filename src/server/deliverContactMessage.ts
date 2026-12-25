@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers'
 import { LogLevel, WorkerMailer } from 'worker-mailer'
 import { siteName } from '../data/links.ts'
-import { toEmail, type ContactMessage } from './contactMessage.ts'
+import { toEmail, type ContactMessage } from '../lib/contactMessage.ts'
 import { networkOf } from './networkOf.ts'
 
 const timeoutMs = 10_000

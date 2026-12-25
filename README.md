@@ -31,8 +31,11 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | Styles of one section     | `src/styles`                       |
 | Gradients                 | `src/data/glows.ts`                |
 | Garnizen's gradients      | `src/data/garnizenGradients.ts`    |
+| Code only the Worker runs | `src/server`                       |
 
-`src/routeTree.gen.ts` is generated, so don't edit it.
+`src/routeTree.gen.ts` and `src/worker-configuration.d.ts` are generated, so don't edit them. After changing `wrangler.jsonc`, run `npm run types:worker` to update the second one.
+
+The security headers are set in both `public/_headers` and `src/server/withSecurityHeaders.ts`, so change them together.
 
 ## Contact form
 
