@@ -45,7 +45,9 @@ it('sends the message to the inbox, ready to be answered', async () => {
 it('still delivers a suspected spam message, marked in the subject', async () => {
     await deliverContactMessage({ ...message, isSpam: true }, '192.0.2.1')
 
-    expect(mailer.send.mock.calls[0][0].subject).toMatch(/^\[Spam\?\] /)
+    expect(mailer.send).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ subject: expect.stringMatching(/^\[Spam\?\] /) }),
+    )
 })
 
 it('sends nothing once a visitor is over the limit', async () => {

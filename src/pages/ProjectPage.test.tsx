@@ -1,11 +1,6 @@
-import {
-    createMemoryHistory,
-    createRootRoute,
-    createRouter,
-    RouterProvider,
-} from '@tanstack/react-router'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
+import { renderAtPath } from '../test/renderAtPath.tsx'
 import ProjectPage from './ProjectPage.tsx'
 
 beforeEach(() => {
@@ -13,12 +8,7 @@ beforeEach(() => {
 })
 
 async function openCloudea(path: string) {
-    const page = () => <ProjectPage id="cloudea" />
-    const router = createRouter({
-        routeTree: createRootRoute({ component: page, notFoundComponent: page }),
-        history: createMemoryHistory({ initialEntries: [path] }),
-    })
-    render(<RouterProvider router={router as never} />)
+    renderAtPath(path, () => <ProjectPage id="cloudea" />)
     await screen.findByRole('heading', { level: 1, name: 'Cloudea Nail Studio' })
 }
 

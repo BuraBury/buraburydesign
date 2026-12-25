@@ -1,7 +1,7 @@
+// `wrangler types` refers to these without defining them, and its full runtime types clash with the DOM's.
+type Fetcher = { fetch: typeof fetch }
+type RateLimit = { limit(options: { key: string }): Promise<{ success: boolean }> }
+
 declare module 'cloudflare:workers' {
-    export const env: {
-        GMAIL_ADDRESS?: string
-        GMAIL_APP_PASSWORD?: string
-        CONTACT_RATE_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> }
-    }
+    export const env: Cloudflare.Env
 }

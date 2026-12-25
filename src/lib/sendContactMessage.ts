@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeader } from '@tanstack/react-start/server'
+import { deliverContactMessage } from '../server/deliverContactMessage.ts'
 import { parseContactMessage } from './contactMessage.ts'
-import { deliverContactMessage } from './deliverContactMessage.ts'
 
 export const sendContactMessage = createServerFn({ method: 'POST' })
     .validator(parseContactMessage)

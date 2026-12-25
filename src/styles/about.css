@@ -17,13 +17,13 @@
         white-space: pre-line;
     }
 
-    @media (height < 38rem) {
+    @variant short {
         gap: 2.4svh;
         padding-block: 3svh;
         line-height: 1.45;
     }
 
-    @media (height < 35rem) and (width >= 40rem) {
+    @variant compact-wide {
         p {
             max-width: none;
         }

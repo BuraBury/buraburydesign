@@ -14,6 +14,13 @@ const routes = rootRoute('__root.tsx', [
     route('/pl/projects/$project', 'project-pl.tsx'),
 ])
 
+// The sitemap lists every crawled link, even one the prerender filter refuses.
+function excludeAnchors(link: { path: string; sitemap?: { exclude?: boolean } }) {
+    const isAnchor = link.path.includes('#')
+    if (isAnchor) link.sitemap = { exclude: true }
+    return !isAnchor
+}
+
 const hideTextUntilFontLoads = {
     name: 'font-display-block',
     enforce: 'pre' as const,
@@ -40,8 +47,9 @@ export default defineConfig(({ mode }) => ({
                 enabled: true,
                 autoSubfolderIndex: false,
                 crawlLinks: true,
-                filter: ({ path }) => !path.includes('#'),
+                filter: excludeAnchors,
             },
+            sitemap: { host: 'https://bura-bury.dev' },
         }),
         react(),
         tailwindcss(),
