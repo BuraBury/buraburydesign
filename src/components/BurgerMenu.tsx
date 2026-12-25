@@ -33,10 +33,12 @@ export default function BurgerMenu() {
                 <div className="flex h-navbar flex-none items-center justify-end">
                     <MenuButton label={nav.close} onClick={close} />
                 </div>
-                <nav className="my-auto flex flex-col items-start py-8 headline text-menu leading-tight">
+                <nav className="my-auto -mr-[0.15em] flex flex-col items-end py-8 headline text-menu leading-tight">
                     <SectionLinks className="liquid-link py-2 pr-[0.15em]" onClick={close} />
                 </nav>
-                <LanguageSwitcher />
+                <div className="-mr-1.5 self-end">
+                    <LanguageSwitcher />
+                </div>
             </dialog>
         </div>
     )
