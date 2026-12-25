@@ -1,9 +1,11 @@
 import ProjectCard from '../components/ProjectCard.tsx'
-import { firstProjectLink, projects } from '../data/projects.ts'
+import { firstProjectLink, projectPath, projects } from '../data/projects.ts'
+import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
 export default function Projects() {
-    const { heading, items } = useTexts().projects
+    const language = useLanguage()
+    const { heading, open, items } = useTexts().projects
 
     return (
         <section id="projects" className="projects pt-projects-top">
@@ -11,7 +13,13 @@ export default function Projects() {
                 <a href={firstProjectLink}>{heading}</a>
             </h2>
             {projects.map((project) => (
-                <ProjectCard key={project.id} {...project} {...items[project.id]} />
+                <ProjectCard
+                    key={project.id}
+                    {...project}
+                    {...items[project.id]}
+                    href={projectPath(project.id, language)}
+                    linkLabel={open}
+                />
             ))}
         </section>
     )

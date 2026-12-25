@@ -1,17 +1,19 @@
-import { languageCodes, languages } from '../data/languages.ts'
+import { useLocation } from '@tanstack/react-router'
+import { languageCodes, languages, pathInLanguage } from '../data/languages.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
 export default function LanguageSwitcher() {
     const current = useLanguage()
     const { nav } = useTexts()
+    const { pathname } = useLocation()
 
     return (
         <div role="group" aria-label={nav.language} className="-ml-1.5 flex">
             {languageCodes.map((code) => (
                 <a
                     key={code}
-                    href={languages[code].path}
+                    href={pathInLanguage(pathname, code)}
                     lang={code}
                     hrefLang={code}
                     title={languages[code].name}
