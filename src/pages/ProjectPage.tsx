@@ -1,35 +1,23 @@
 import Arrow from '../components/Arrow.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
-import LoopingVideo from '../components/LoopingVideo.tsx'
+import { addressOf } from '../data/addresses.ts'
 import { contactGlows } from '../data/glows.ts'
-import {
-    galleries,
-    getProject,
-    projectAfter,
-    projectPath,
-    type ProjectId,
-} from '../data/projects.ts'
+import { getProject, projectAfter, type ProjectId } from '../data/projects.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import ContactPrompt from '../sections/ContactPrompt.tsx'
 import Footer from '../sections/Footer.tsx'
 import GarnizenGradients from '../sections/GarnizenGradients.tsx'
 import Navbar from '../sections/Navbar.tsx'
-
-const shapes = {
-    tall: 'aspect-5/6',
-    wide: 'aspect-8/5 sm:col-span-2',
-    banner: 'aspect-21/10 sm:col-span-2',
-    strip: 'aspect-10/3 sm:col-span-2',
-}
+import ProjectGallery from '../sections/ProjectGallery.tsx'
 
 const column =
     'mx-auto max-w-[calc(var(--container-project-page)+2*var(--spacing-gutter))] px-gutter'
 
-export default function ProjectPage<Id extends ProjectId>({ id }: { id: Id }) {
+export default function ProjectPage({ id }: { id: ProjectId }) {
     const language = useLanguage()
     const texts = useTexts().projects
-    const { status, description, scope, gallery: labels } = texts.items[id]
+    const { status, description, scope } = texts.items[id]
     const { name, domain } = getProject(id)
 
     return (
@@ -56,31 +44,7 @@ export default function ProjectPage<Id extends ProjectId>({ id }: { id: Id }) {
                             </a>
                         </div>
                     </header>
-                    <div className="grid grid-flow-dense gap-y-3 sm:grid-cols-2">
-                        {galleries[id].map(
-                            ({ id: item, src, shape = 'tall', isVideo, isOnRight }, index) => {
-                                const isFirst = index === 0
-                                const className = `rising ${shapes[shape]} ${isOnRight ? 'sm:col-start-2' : ''}`
-                                return isVideo ? (
-                                    <LoopingVideo
-                                        key={item}
-                                        src={src}
-                                        label={labels[item]}
-                                        className={className}
-                                    />
-                                ) : (
-                                    <img
-                                        key={item}
-                                        src={src}
-                                        alt={labels[item]}
-                                        loading={isFirst ? 'eager' : 'lazy'}
-                                        fetchPriority={isFirst ? 'high' : 'auto'}
-                                        className={`w-full object-cover ${className}`}
-                                    />
-                                )
-                            },
-                        )}
-                    </div>
+                    <ProjectGallery id={id} />
                     {id === 'garnizen' && <GarnizenGradients />}
                 </div>
                 <div className="relative isolate mt-16 bg-night text-cream">
@@ -88,7 +52,7 @@ export default function ProjectPage<Id extends ProjectId>({ id }: { id: Id }) {
                     <div className={`${column} relative pt-6 pb-8`}>
                         <ContactPrompt />
                         <a
-                            href={projectPath(projectAfter(id), language)}
+                            href={addressOf(projectAfter(id), language)}
                             className="group mt-8 mb-16 ml-auto flex min-h-11 w-fit items-center gap-3 border border-cream px-4 text-sm font-medium transition-colors hover:bg-cream hover:text-ink"
                         >
                             {texts.next}

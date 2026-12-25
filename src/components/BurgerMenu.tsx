@@ -1,9 +1,11 @@
+import { useLocation } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
-import { firstProjectLink } from '../data/projects.ts'
-import { useHomePath } from '../hooks/useHomePath.ts'
+import { sectionLink } from '../data/addresses.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import LanguageSwitcher from './LanguageSwitcher.tsx'
 import MenuButton from './MenuButton.tsx'
+
+const sections = ['projects', 'services', 'about', 'contact'] as const
 
 // Without this, a link would vanish on its first hover until the italic font arrives.
 const loadItalic = (text: string) =>
@@ -11,17 +13,11 @@ const loadItalic = (text: string) =>
 
 export default function BurgerMenu() {
     const { nav } = useTexts()
-    const { homePath, isHome } = useHomePath()
+    const { pathname } = useLocation()
     const menu = useRef<HTMLDialogElement>(null)
     const [ignoresHover, setIgnoresHover] = useState(false)
-    const links = {
-        [firstProjectLink]: nav.projects,
-        '#services': nav.services,
-        '#about': nav.about,
-        '#contact': nav.contact,
-    }
     const open = () => {
-        void loadItalic(Object.values(links).join(''))
+        void loadItalic(sections.map((section) => nav[section]).join(''))
         menu.current!.showModal()
         menu.current!.focus()
     }
@@ -45,14 +41,14 @@ export default function BurgerMenu() {
                     <MenuButton label={nav.close} onClick={close} />
                 </div>
                 <nav className="my-auto flex flex-col items-start py-8 text-menu leading-tight tracking-[-0.04em]">
-                    {Object.entries(links).map(([href, label]) => (
+                    {sections.map((section) => (
                         <a
-                            key={href}
-                            href={isHome ? href : `${homePath}${href}`}
+                            key={section}
+                            href={sectionLink(section, pathname)}
                             onClick={close}
                             className="liquid-link py-2 pr-[0.15em] hover:italic"
                         >
-                            {label}
+                            {nav[section]}
                         </a>
                     ))}
                 </nav>

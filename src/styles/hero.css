@@ -5,17 +5,25 @@
     --hero-enter: 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.4s backwards;
 
     @variant motion-safe {
-        animation: hero-above-navbar var(--hero-enter);
-
         .glows {
             transform-origin: top;
-            animation: hero-glows-enter var(--hero-enter);
         }
 
         .grain {
             inset: calc(-1 * var(--hero-top)) 0 auto;
             height: max(var(--hero-enter-height), var(--hero-top) + var(--spacing-hero));
             clip-path: inset(var(--hero-top) 0 calc(100% - var(--hero-top) - var(--spacing-hero)));
+        }
+    }
+
+    @variant plays-intro {
+        animation: hero-above-navbar var(--hero-enter);
+
+        .glows {
+            animation: hero-glows-enter var(--hero-enter);
+        }
+
+        .grain {
             animation: hero-grain-enter var(--hero-enter);
         }
 
@@ -34,11 +42,6 @@
     @variant motion-safe {
         clip-path: inset(-0.1em -0.1em -0.25em);
 
-        span {
-            animation: hero-letter-enter 1.2s var(--ease-enter)
-                calc(1.5s + var(--enter-order) * 0.07s) backwards;
-        }
-
         @supports (animation-timeline: scroll()) {
             position: sticky;
             top: var(--navbar-wordmark-top);
@@ -46,6 +49,13 @@
             animation: wordmark-dock linear both;
             animation-timeline: scroll(root);
             animation-range: 0px var(--wordmark-docked);
+        }
+    }
+
+    @variant plays-intro {
+        span {
+            animation: hero-letter-enter 1.2s var(--ease-enter)
+                calc(1.5s + var(--enter-order) * 0.07s) backwards;
         }
     }
 }
@@ -63,7 +73,7 @@
 .hero-lead span {
     --rise-from: 1em;
 
-    @variant motion-safe {
+    @variant plays-intro {
         animation: rise 0.95s var(--ease-enter) calc(2s + var(--enter-order) * 0.055s) backwards;
     }
 }
@@ -71,22 +81,9 @@
 .hero-button {
     --rise-from: 1em;
 
-    @variant motion-safe {
+    @variant plays-intro {
         animation: rise 0.95s var(--ease-enter) 2.8s backwards;
     }
-}
-
-/* Another page of the site slides away over this one, so the intro would show halfway through. */
-html[data-skips-intro]
-    :is(
-        .hero-frame,
-        .hero-frame :is(.glows, .grain, .hero-emblem),
-        .hero-wordmark span,
-        .hero-lead span,
-        .hero-button,
-        .projects
-    ) {
-    animation: none;
 }
 
 @keyframes hero-above-navbar {

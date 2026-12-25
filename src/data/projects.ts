@@ -14,7 +14,6 @@ import garnizenHero from '../assets/projects/garnizen-hero.webp'
 import garnizenPrices from '../assets/projects/garnizen-prices.webp'
 import garnizenTreatments from '../assets/projects/garnizen-treatments.mp4'
 import garnizenTransition from '../assets/projects/garnizen-transition.mp4'
-import { pathInLanguage, type Language } from './languages.ts'
 
 type ProjectDetails = {
     id: string
@@ -87,8 +86,3 @@ export function projectAfter(id: ProjectId) {
     const next = projects[projects.indexOf(getProject(id)) + 1] ?? projects[0]
     return next.id
 }
-
-export const projectPath = (id: ProjectId, language: Language) =>
-    pathInLanguage(`/projects/${id}`, language)
-
-export const firstProjectLink = `#${projects[0].id}`

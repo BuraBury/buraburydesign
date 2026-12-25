@@ -1,7 +1,9 @@
+import { useLocation } from '@tanstack/react-router'
 import { Fragment, type CSSProperties } from 'react'
 import emblem from '../assets/emblem.svg'
 import ButtonLink from '../components/ButtonLink.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
+import { sectionLink } from '../data/addresses.ts'
 import { heroGlows } from '../data/glows.ts'
 import { wordmark } from '../data/links.ts'
 import { useTexts } from '../hooks/useTexts.ts'
@@ -12,6 +14,7 @@ const enterOrder = (index: number) => ({ '--enter-order': index }) as CSSPropert
 
 export default function Hero() {
     const { contact, hero } = useTexts()
+    const { pathname } = useLocation()
 
     return (
         <section className="flex flex-col overflow-x-clip gap-hero-gap px-gutter pt-hero-top pb-hero-bottom">
@@ -46,7 +49,10 @@ export default function Hero() {
                             </Fragment>
                         ))}
                     </p>
-                    <ButtonLink href="#contact" className="hero-button mt-4 whitespace-nowrap">
+                    <ButtonLink
+                        href={sectionLink('contact', pathname)}
+                        className="hero-button mt-4 whitespace-nowrap"
+                    >
                         {contact.invite}
                     </ButtonLink>
                 </div>

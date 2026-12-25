@@ -21,6 +21,15 @@
     }
 }
 
+/* Another page of the site slides away over the home page, so the intro would show halfway through. */
+@custom-variant plays-intro {
+    @media (prefers-reduced-motion: no-preference) {
+        &:where(html:not([data-skips-intro]) *) {
+            @slot;
+        }
+    }
+}
+
 @theme {
     --color-*: initial;
     --color-cream: #f4ecdd;

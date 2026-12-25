@@ -3,9 +3,10 @@ import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import { index, rootRoute, route } from '@tanstack/virtual-file-routes'
 import react from '@vitejs/plugin-react'
-import { loadEnv } from 'vite'
+import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import pkg from './package.json' with { type: 'json' }
+import { securityHeaders } from './src/server/withSecurityHeaders.ts'
 
 const routes = rootRoute('__root.tsx', [
     index('home.tsx'),
@@ -32,6 +33,22 @@ const hideTextUntilFontLoads = {
             : null,
 }
 
+const staticFileHeaders: Plugin = {
+    name: 'static-file-headers',
+    applyToEnvironment: ({ name }) => name === 'client',
+    generateBundle() {
+        const source = [
+            '/*',
+            ...Object.entries(securityHeaders).map(([name, value]) => `  ${name}: ${value}`),
+            '',
+            '/assets/*',
+            '  Cache-Control: public, max-age=31536000, immutable',
+            '',
+        ].join('\n')
+        this.emitFile({ type: 'asset', fileName: '_headers', source })
+    },
+}
+
 function publicEmail(mode: string) {
     if (mode === 'test') return 'paulina@example.com'
     const { GMAIL_ADDRESS } = loadEnv(mode, import.meta.dirname, 'GMAIL_ADDRESS')
@@ -56,6 +73,7 @@ export default defineConfig(({ mode }) => ({
         react(),
         tailwindcss(),
         hideTextUntilFontLoads,
+        staticFileHeaders,
     ],
     define: {
         'import.meta.env.VITE_VERSION': JSON.stringify(pkg.version),

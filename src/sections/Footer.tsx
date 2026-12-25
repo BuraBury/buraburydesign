@@ -1,14 +1,13 @@
 import { useLocation } from '@tanstack/react-router'
-import { pathInLanguage } from '../data/languages.ts'
-import { privacyPath, wordmark } from '../data/links.ts'
+import { addressOf } from '../data/addresses.ts'
+import { wordmark } from '../data/links.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
 export default function Footer() {
-    const language = useLanguage()
     const { privacy } = useTexts()
     const { pathname } = useLocation()
-    const privacyHref = pathInLanguage(privacyPath, language)
+    const privacyHref = addressOf('privacy', useLanguage())
 
     return (
         <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm">
