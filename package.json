@@ -25,10 +25,10 @@
         "prepare": "git config core.hooksPath .githooks || exit 0",
         "dev": "vite dev --host",
         "build": "vite build",
-        "deploy": "npm run build && wrangler deploy",
+        "deploy": "npm run build && cf deploy --prebuilt",
         "lint": "oxlint --deny-warnings",
         "typecheck": "tsc",
-        "types:worker": "wrangler types src/worker-configuration.d.ts --include-runtime false --include-main-module false",
+        "types:worker": "cf workers types --include-runtime=false --output src/worker-configuration.d.ts",
         "preview": "vite preview",
         "test": "vitest run",
         "test:watch": "vitest",
@@ -47,7 +47,7 @@
         "worker-mailer": "1.3.1"
     },
     "devDependencies": {
-        "@cloudflare/vite-plugin": "1.72.2",
+        "@cloudflare/vite-plugin": "2.2.2",
         "@tailwindcss/vite": "4.3.5",
         "@tanstack/virtual-file-routes": "1.162.0",
         "@testing-library/dom": "10.4.2",
@@ -56,13 +56,13 @@
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.4.0",
+        "cf": "1.4.0",
         "jsdom": "31.3.0",
         "oxfmt": "0.84.0",
         "oxlint": "1.99.0",
         "tailwindcss": "4.3.5",
         "typescript": "7.1.2",
         "vite": "8.4.5",
-        "vitest": "5.1.2",
-        "wrangler": "4.176.2"
+        "vitest": "5.1.2"
     }
 }
