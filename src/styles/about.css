@@ -1,5 +1,7 @@
 /* The sizes follow the screen height, so that the text always fits on one screen. */
 .about-text {
+    view-timeline: --about-text;
+    view-timeline-inset: var(--spacing-navbar) 0px;
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -31,8 +33,26 @@
 }
 
 .about-emblem {
-    width: min(7rem, 12svh);
+    --size: min(7rem, 12svh);
+    --way-out: calc(100vw - var(--spacing-gutter));
+    width: var(--size);
     aspect-ratio: 1;
+
+    @variant motion-safe {
+        @supports (animation-timeline: view()) {
+            animation: roll-away ease-in both;
+            animation-timeline: --about-text;
+            animation-range: exit 6% exit 70%;
+        }
+    }
+}
+
+/* The turn matches the distance, so that the circle rolls instead of sliding. */
+@keyframes roll-away {
+    to {
+        translate: calc(-1 * var(--way-out));
+        rotate: calc(-2rad * tan(atan2(var(--way-out), var(--size))));
+    }
 }
 
 .about-photo {
@@ -65,6 +85,6 @@
     }
 
     .about-emblem {
-        width: min(clamp(7rem, 12vw, 10rem), 16svh);
+        --size: min(clamp(7rem, 12vw, 10rem), 16svh);
     }
 }

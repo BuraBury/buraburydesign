@@ -85,7 +85,9 @@ it('leads every menu link to a place on the page', async () => {
     await openPage('/')
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
 
-    const links = within(screen.getByRole('navigation')).getAllByRole('link')
+    const links = within(within(screen.getByRole('dialog')).getByRole('navigation')).getAllByRole(
+        'link',
+    )
     const targets = links.map((link) => link.getAttribute('href')!)
     expect(targets).toEqual(['#cloudea', '#services', '#about', '#contact'])
     for (const target of targets) expect(document.querySelector(target)).not.toBeNull()
@@ -102,8 +104,8 @@ it.each([
 })
 
 it.each([
-    ['/', 'Tell me about your project', 'Privacy', '/privacy'],
-    ['/pl', 'Opowiedz o swoim projekcie', 'Prywatność', '/pl/privacy'],
+    ['/', 'Say hi!', 'Privacy', '/privacy'],
+    ['/pl', 'Powiedz cześć!', 'Prywatność', '/pl/privacy'],
 ])(
     'leads at %s to the contact form, the email address and the privacy policy',
     async (path, invite, privacy, privacyPath) => {

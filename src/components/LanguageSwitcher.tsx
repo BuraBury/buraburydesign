@@ -1,5 +1,6 @@
 import { useLocation } from '@tanstack/react-router'
-import { languageCodes, languages, pathInLanguage } from '../data/languages.ts'
+import { translatedAddress } from '../data/addresses.ts'
+import { languageCodes, languages } from '../data/languages.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
@@ -13,7 +14,7 @@ export default function LanguageSwitcher() {
             {languageCodes.map((code) => (
                 <a
                     key={code}
-                    href={pathInLanguage(pathname, code)}
+                    href={translatedAddress(pathname, code)}
                     lang={code}
                     hrefLang={code}
                     title={languages[code].name}

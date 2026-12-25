@@ -22,9 +22,10 @@ export const pl: Texts = {
     hero: {
         tagline: 'Branding i strony',
         lead: 'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
+        invite: 'Powiedz cześć!',
     },
     projects: {
-        heading: 'Projekty',
+        heading: 'projekty',
         open: 'Zobacz projekt',
         next: 'Następny projekt',
         contactPrompt: 'Podoba Ci się?',
@@ -69,10 +70,11 @@ export const pl: Texts = {
                     'Nowoczesny projekt strony internetowej, w pełni responsywny i wyrafinowany.',
                 scope: ['Strona internetowa'],
                 gallery: {
+                    hero: 'Pierwszy ekran strony Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',
                     transition:
                         'Pierwszy ekran strony Garnizen zmienia się w łuk, który otwiera się na wnętrze gabinetu',
-                    treatments:
-                        'Dwa telefony: trzy karty zabiegów nasuwające się na siebie i cennik z pieczątką „Voucher”',
+                    treatments: 'Trzy karty zabiegów nasuwające się na siebie na telefonie',
+                    prices: 'Cennik Garnizen na ekranie laptopa i na telefonie, z pieczątką „Voucher”',
                 },
             },
         },
@@ -107,7 +109,7 @@ export const pl: Texts = {
             'Paulina w różowej czapce i okularach przeciwsłonecznych, na tle czerwonych kwiatów i nasłonecznionego kamiennego muru',
     },
     contact: {
-        invite: 'Opowiedz o swoim projekcie',
+        invite: 'Porozmawiajmy',
         heading: 'Robimy coś razem?',
         lead: 'Na start wystarczy luźny pomysł.',
         fields: {

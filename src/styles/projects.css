@@ -2,8 +2,8 @@
 .projects:not(:target, :has(:target)) {
     --rise-from: 8rem;
 
-    @variant motion-safe {
-        animation: rise 1.2s var(--ease-enter) 3s backwards;
+    @variant plays-intro {
+        animation: rise 1.2s var(--ease-enter) 3.4s backwards;
     }
 }
 

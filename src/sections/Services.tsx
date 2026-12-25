@@ -13,7 +13,7 @@ export default function Services() {
             <div className="min-w-0 flex-[1.5_1_20rem] border-t">
                 {serviceIds.map((id) => (
                     <details key={id} name="services" className="group service rising border-b">
-                        <summary className="flex min-h-service cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
+                        <summary className="group/summary flex min-h-service cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
                             <PlusIcon />
                             <h3 className="text-service">{items[id].name}</h3>
                         </summary>
@@ -39,7 +39,7 @@ function PlusIcon() {
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth="1.3"
-            className="size-6 flex-none"
+            className="size-6 flex-none transition-[rotate] duration-400 ease-in-out group-not-open:group-hover/summary:rotate-45 motion-reduce:transition-none"
         >
             <path d="M2 12h20" />
             <path

@@ -3,10 +3,10 @@ import type { Glow } from './glows.ts'
 export const artboard = { width: 384, height: 480 }
 
 const drifting = (first: Glow, second: Glow, third: Glow, fourth: Glow) => [
-    { ...first, drift: { x: 70, y: 50, scale: 1.15, seconds: 14 } },
-    { ...second, drift: { x: -60, y: 70, scale: 0.9, seconds: 18 } },
-    { ...third, drift: { x: 50, y: -60, scale: 1.2, seconds: 16 } },
-    { ...fourth, drift: { x: -70, y: -40, scale: 1.1, seconds: 21 } },
+    { ...first, drift: { x: 70, y: 50, scale: 1.15, seconds: 7 } },
+    { ...second, drift: { x: -60, y: 70, scale: 0.9, seconds: 9 } },
+    { ...third, drift: { x: 50, y: -60, scale: 1.2, seconds: 8 } },
+    { ...fourth, drift: { x: -70, y: -40, scale: 1.1, seconds: 10.5 } },
 ]
 
 const plum = drifting(
