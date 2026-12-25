@@ -21,6 +21,15 @@ it('links to the live site and the next project', async () => {
     expect(linkTo(/Next project/)).toBe('/projects/garnizen')
 })
 
+it.each([
+    ['/projects/cloudea', 'Tell me about your project', '/#contact'],
+    ['/pl/projects/cloudea', 'Opowiedz o swoim projekcie', '/pl#contact'],
+])('leads from %s to the contact form', async (path, invite, contact) => {
+    await openCloudea(path)
+
+    expect(linkTo(invite)).toBe(contact)
+})
+
 it('leads from the Polish page to the Polish home page and to the same project in English', async () => {
     await openCloudea('/pl/projects/cloudea')
     fireEvent.click(screen.getByRole('button', { name: 'Otwórz menu' }))

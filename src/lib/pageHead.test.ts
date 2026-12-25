@@ -1,10 +1,14 @@
 import { expect, it } from 'vitest'
-import { homeHead, projectHead } from './pageHead.ts'
+import { homeHead, privacyHead, projectHead } from './pageHead.ts'
 
 const home = { en: 'https://bura-bury.dev/', pl: 'https://bura-bury.dev/pl' }
 const cloudea = {
     en: 'https://bura-bury.dev/projects/cloudea',
     pl: 'https://bura-bury.dev/pl/projects/cloudea',
+}
+const privacy = {
+    en: 'https://bura-bury.dev/privacy',
+    pl: 'https://bura-bury.dev/pl/privacy',
 }
 
 const pages = [
@@ -35,6 +39,20 @@ const pages = [
         url: cloudea.pl,
         translations: cloudea,
         title: 'Cloudea Nail Studio | BuraBury design',
+    },
+    {
+        page: 'the English privacy policy',
+        head: privacyHead('en'),
+        url: privacy.en,
+        translations: privacy,
+        title: 'Privacy policy | BuraBury design',
+    },
+    {
+        page: 'the Polish privacy policy',
+        head: privacyHead('pl'),
+        url: privacy.pl,
+        translations: privacy,
+        title: 'Polityka prywatności | BuraBury design',
     },
 ]
 

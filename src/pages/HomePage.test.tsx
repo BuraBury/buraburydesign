@@ -100,3 +100,18 @@ it.each([
         price,
     )
 })
+
+it.each([
+    ['/', 'Tell me about your project', 'Privacy', '/privacy'],
+    ['/pl', 'Opowiedz o swoim projekcie', 'Prywatność', '/pl/privacy'],
+])(
+    'leads at %s to the contact form, the email address and the privacy policy',
+    async (path, invite, privacy, privacyPath) => {
+        await openPage(path)
+        const linkTo = (name: string) => screen.getByRole('link', { name }).getAttribute('href')
+
+        expect(linkTo(invite)).toBe('#contact')
+        expect(linkTo('paulina@example.com')).toBe('mailto:paulina@example.com')
+        expect(linkTo(privacy)).toBe(privacyPath)
+    },
+)

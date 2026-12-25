@@ -31,6 +31,7 @@ export type Texts = {
         heading: string
         open: string
         next: string
+        contactPrompt: string
         pause: string
         play: string
         items: { [Id in ProjectId]: Project<Id> }
@@ -52,6 +53,7 @@ export type Texts = {
         photoAlt: string
     }
     contact: {
+        invite: string
         heading: string
         lead: string
         fields: { name: string; email: string; services: string; message: string }
@@ -64,6 +66,14 @@ export type Texts = {
         sending: string
         failed: string
         sent: { title: string; heading: string; text: string }
+    }
+    privacy: {
+        link: string
+        title: string
+        description: string
+        updated: string
+        controller: string
+        sections: { heading: string; text: string }[]
     }
     notFound: { title: string; back: string }
 }

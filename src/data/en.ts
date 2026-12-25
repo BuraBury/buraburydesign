@@ -1,3 +1,4 @@
+import { ownerName } from './links.ts'
 import type { Texts } from './texts.ts'
 
 export const en: Texts = {
@@ -25,6 +26,7 @@ export const en: Texts = {
         heading: 'Projects',
         open: 'See the project',
         next: 'Next project',
+        contactPrompt: 'Like what you see?',
         pause: 'Pause the video',
         play: 'Play the video',
         gradients: {
@@ -103,6 +105,7 @@ export const en: Texts = {
             'Paulina in a pink cap and sunglasses, in front of red flowers and a sunlit stone wall',
     },
     contact: {
+        invite: 'Tell me about your project',
         heading: 'Wanna collaborate?',
         lead: 'A rough idea is enough to start.',
         fields: {
@@ -130,6 +133,39 @@ export const en: Texts = {
             heading: 'Got your email!',
             text: 'I’ll write back as soon as possible. Cheers.',
         },
+    },
+    privacy: {
+        link: 'Privacy',
+        title: 'Privacy policy',
+        description: 'What happens to your details when you write to me through this website.',
+        updated: 'Last updated: 25 December 2026',
+        controller: `I’m ${ownerName}, and I run BuraBury design. I’m the controller of the personal data you send me through this website. You can reach me about it at`,
+        sections: [
+            {
+                heading: 'What I collect',
+                text: 'When you use the contact form, I get your name, your email address, the services you tick and your message. You don’t have to give me any of this, but without your name, email and message I can’t reply.\nThe form also uses your IP address for a moment, to stop anyone from sending too many messages at once. It isn’t added to your message.',
+            },
+            {
+                heading: 'Why I need it',
+                text: 'I use your details to reply to you and, if you’re interested, to prepare an offer. The legal basis is taking steps at your request before entering into a contract (Article 6(1)(b) GDPR) and my legitimate interest in answering messages and protecting the form from abuse (Article 6(1)(f) GDPR).\nI don’t send newsletters, sell your data or make automated decisions about you.',
+            },
+            {
+                heading: 'Who helps me handle it',
+                text: 'The website runs on Cloudflare, and messages arrive in my Gmail inbox, which is run by Google. Both may process data outside the European Economic Area, including in the United States, with the safeguards the GDPR requires.',
+            },
+            {
+                heading: 'How long I keep it',
+                text: 'I keep your message for as long as I need it to reply and talk about your project. If we work together, I keep what the law requires, for example for tax purposes, for as long as it requires.',
+            },
+            {
+                heading: 'Your rights',
+                text: 'You can ask me for a copy of your data, and to correct it, delete it, limit how I use it or transfer it. You can also object to my using it. An email is enough.\nIf you think I’m handling your data wrongly, you can complain to the President of the Personal Data Protection Office in Poland (UODO), or to the authority in your own country.',
+            },
+            {
+                heading: 'Cookies',
+                text: 'I don’t set any cookies or use analytics on this website.',
+            },
+        ],
     },
     notFound: { title: 'This page doesn’t exist', back: 'Back to the home page' },
 }

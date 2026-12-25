@@ -68,6 +68,14 @@
     }
 }
 
+.hero-button {
+    --rise-from: 1em;
+
+    @variant motion-safe {
+        animation: rise 0.95s var(--ease-enter) 2.8s backwards;
+    }
+}
+
 @keyframes hero-above-navbar {
     from,
     to {
