@@ -22,7 +22,11 @@ class FakeIntersectionObserver {
 const scrollIntoView = () => act(() => notify?.([{ isIntersecting: true }]))
 const scrollPast = () => act(() => notify?.([{ isIntersecting: false }]))
 // React listens for the prefixed event, because jsdom has no AnimationEvent.
-const endAnimation = () => fireEvent(circle(), new Event('webkitAnimationEnd', { bubbles: true }))
+const endAnimation = (animationName = 'land') =>
+    fireEvent(
+        circle(),
+        Object.assign(new Event('webkitAnimationEnd', { bubbles: true }), { animationName }),
+    )
 const fireFallEvent = (type: string, elapsedTime: number) =>
     fireEvent(
         circle().parentElement!,
@@ -46,14 +50,18 @@ beforeEach(() => {
     )
 })
 
-it('wobbles once the page has scrolled to it from the about link, each time', () => {
+it('only bounces once the about link has scrolled to it, each time', () => {
+    const rollingEmblem = circle().parentElement!
+
     for (let visit = 0; visit < 2; visit++) {
         fireEvent.click(screen.getByText('About me'))
-        expect(circle()).not.toHaveAttribute('data-wobbling')
+        expect(circle()).not.toHaveAttribute('data-bouncing')
+        expect(rollingEmblem).toHaveAttribute('data-resting')
         scrollIntoView()
-        expect(circle()).toHaveAttribute('data-wobbling')
-        endAnimation()
-        expect(circle()).not.toHaveAttribute('data-wobbling')
+        expect(circle()).toHaveAttribute('data-bouncing')
+        endAnimation('bounce-back')
+        expect(circle()).not.toHaveAttribute('data-bouncing')
+        expect(rollingEmblem).not.toHaveAttribute('data-resting')
     }
 })
 
@@ -61,7 +69,7 @@ it('stays still when the visitor scrolls past it or follows another link', () =>
     scrollIntoView()
     fireEvent.click(screen.getByText('Contact'))
     scrollIntoView()
-    expect(circle()).not.toHaveAttribute('data-wobbling')
+    expect(circle()).not.toHaveAttribute('data-bouncing')
 })
 
 it('bounces softly where it lands, and fully once it is back in its place', () => {
