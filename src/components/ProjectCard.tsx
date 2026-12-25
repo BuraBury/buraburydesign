@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Arrow from './Arrow.tsx'
 
 type Props = {
@@ -7,26 +8,23 @@ type Props = {
     linkLabel: string
     status: string
     text: string
-    images: { phone: string; tablet: string; desktop: string }
+    artwork: ReactNode
     imageAlt: string
     className: string
 }
 
 export default function ProjectCard(props: Props) {
-    const { id, name, href, linkLabel, status, text, images, imageAlt, className } = props
+    const { id, name, href, linkLabel, status, text, artwork, imageAlt, className } = props
 
     return (
         <article id={id} className={`relative h-below-navbar overflow-hidden ${className}`}>
-            <picture>
-                <source media="(max-width: 640px)" srcSet={images.phone} />
-                <source media="(max-width: 1279px)" srcSet={images.tablet} />
-                <img
-                    src={images.desktop}
-                    alt={imageAlt}
-                    loading="lazy"
-                    className="project-image absolute object-cover"
-                />
-            </picture>
+            <div
+                role="img"
+                aria-label={imageAlt}
+                className="project-image @container-size absolute isolate overflow-hidden"
+            >
+                {artwork}
+            </div>
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_max(46vw,35rem)_23.75rem_at_0%_100%,var(--shade))]" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 px-gutter pb-[clamp(1.5rem,3.4vw,3rem)]">
                 <span className="text-sm">{status}</span>

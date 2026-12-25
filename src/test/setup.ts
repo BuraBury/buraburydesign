@@ -14,3 +14,6 @@ HTMLDialogElement.prototype.close = function () {
 }
 
 afterEach(cleanup)
+
+// jsdom has no canvas and warns about every one.
+HTMLCanvasElement.prototype.getContext = () => null
