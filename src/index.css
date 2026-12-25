@@ -5,6 +5,7 @@
 @import './styles/about.css' layer(components);
 @import './styles/contact.css' layer(components);
 @import './styles/menu.css' layer(components);
+@import './styles/subpage.css' layer(components);
 
 @custom-variant contact-split (@media (width >= 55rem) and (height >= 35rem));
 
@@ -28,6 +29,7 @@
     --color-night: #1b1612;
     --color-orange: #f26a21;
     --color-rust: #c9400f;
+    --color-violet: #b58fdb;
     --color-error: #a3260b;
 
     --font-sans: 'DM Mono', monospace;

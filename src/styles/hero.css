@@ -76,6 +76,19 @@
     }
 }
 
+/* Another page of the site slides away over this one, so the intro would show halfway through. */
+html[data-skips-intro]
+    :is(
+        .hero-frame,
+        .hero-frame :is(.glows, .grain, .hero-emblem),
+        .hero-wordmark span,
+        .hero-lead span,
+        .hero-button,
+        .projects
+    ) {
+    animation: none;
+}
+
 @keyframes hero-above-navbar {
     from,
     to {

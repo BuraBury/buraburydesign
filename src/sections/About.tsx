@@ -26,8 +26,12 @@ export default function About() {
                             GitHub
                         </a>
                     </div>
-                    <div className="about-emblem flex flex-none items-center justify-center self-end rounded-full bg-orange">
-                        <img src={emblem} alt="" className="w-3/5" />
+                    <div className="about-emblem group flex flex-none items-center justify-center self-end rounded-full bg-orange transition-colors hover:bg-violet">
+                        <img
+                            src={emblem}
+                            alt=""
+                            className="w-3/5 transition-[filter] group-hover:brightness-0"
+                        />
                     </div>
                 </div>
             </div>

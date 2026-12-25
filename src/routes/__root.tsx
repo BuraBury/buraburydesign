@@ -24,6 +24,28 @@ const preloadFont = (href: string) => ({
 
 const notFoundTitle = (path: string) => `${texts[languageOf(path)].notFound.title} | ${siteName}`
 
+// Inline, because it has to run before the first frame. A browser can drop the transition, so it also checks the page before.
+const skipIntroWithinSite = `addEventListener('pagereveal', ({ viewTransition }) => {
+    const activation = window.navigation?.activation
+    const isFromSite = activation?.from && activation.navigationType !== 'reload'
+    if (viewTransition || isFromSite) document.documentElement.dataset.skipsIntro = ''
+})`
+
+// Hovering a link prepares its page, so the transition to it starts right away.
+const speculationRules = {
+    prerender: [
+        {
+            where: {
+                and: [
+                    { href_matches: '/*' },
+                    { not: { selector_matches: '[href^="#"], [aria-current="page"]' } },
+                ],
+            },
+            eagerness: 'moderate',
+        },
+    ],
+}
+
 export const Route = createRootRoute({
     head: ({ matches }) => ({
         meta: [
@@ -46,6 +68,10 @@ export const Route = createRootRoute({
             { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/icon.svg' },
             { rel: 'apple-touch-icon', href: '/icon.png' },
         ],
+        scripts: [
+            { children: skipIntroWithinSite },
+            { type: 'speculationrules', children: JSON.stringify(speculationRules) },
+        ],
     }),
     shellComponent: Shell,
     notFoundComponent: NotFoundPage,
@@ -53,7 +79,7 @@ export const Route = createRootRoute({
 
 function Shell({ children }: { children: ReactNode }) {
     return (
-        <html lang={useLanguage()}>
+        <html lang={useLanguage()} suppressHydrationWarning>
             <head>
                 <HeadContent />
             </head>

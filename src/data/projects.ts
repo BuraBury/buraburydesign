@@ -10,6 +10,8 @@ import cloudeaPhones from '../assets/projects/cloudea-phones.webp'
 import cloudeaPosts from '../assets/projects/cloudea-posts.webp'
 import cloudeaTypefaces from '../assets/projects/cloudea-typefaces.webp'
 import cloudeaWebsite from '../assets/projects/cloudea-website.mp4'
+import garnizenHero from '../assets/projects/garnizen-hero.webp'
+import garnizenPrices from '../assets/projects/garnizen-prices.webp'
 import garnizenTreatments from '../assets/projects/garnizen-treatments.mp4'
 import garnizenTransition from '../assets/projects/garnizen-transition.mp4'
 import { pathInLanguage, type Language } from './languages.ts'
@@ -61,8 +63,10 @@ const galleryItems = {
         { id: 'posts', src: cloudeaPosts, shape: 'banner' },
     ],
     garnizen: [
+        { id: 'hero', src: garnizenHero, shape: 'wide' },
         { id: 'transition', src: garnizenTransition, isVideo: true, isOnRight: true },
         { id: 'treatments', src: garnizenTreatments, isVideo: true },
+        { id: 'prices', src: garnizenPrices, shape: 'wide' },
     ],
 } as const satisfies Record<ProjectId, readonly GalleryItem[]>
 

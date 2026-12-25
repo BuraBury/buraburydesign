@@ -1,0 +1,46 @@
+/* Both pages have to opt in, so every page does, and only the subpages animate. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+/* Named on the root, so that only the visible part of a scrolled page slides. */
+html:has(.subpage) {
+    view-transition-name: subpage;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    --slide: 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+    animation: none;
+}
+
+::view-transition-old(root):not(:only-child) {
+    display: none;
+}
+
+::view-transition-group(subpage) {
+    z-index: 1;
+}
+
+::view-transition-new(subpage) {
+    animation: slide-up var(--slide);
+}
+
+::view-transition-old(subpage):only-child {
+    animation: slide-down var(--slide);
+}
+
+@keyframes slide-up {
+    from {
+        translate: 0 100%;
+    }
+}
+
+@keyframes slide-down {
+    to {
+        translate: 0 100%;
+    }
+}
