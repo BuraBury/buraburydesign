@@ -1,7 +1,8 @@
 {
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "buraburydesign",
-    "main": "@tanstack/react-start/server-entry",
+    "main": "src/worker.ts",
+    "assets": { "binding": "ASSETS", "run_worker_first": ["/assets/*.mp4"] },
     "compatibility_date": "2026-12-08",
     "compatibility_flags": ["nodejs_compat"],
     "ratelimits": [

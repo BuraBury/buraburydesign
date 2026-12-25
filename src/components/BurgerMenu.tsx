@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { firstProjectLink } from '../data/projects.ts'
+import { useHomePath } from '../hooks/useHomePath.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import LanguageSwitcher from './LanguageSwitcher.tsx'
 import MenuButton from './MenuButton.tsx'
@@ -10,6 +11,7 @@ const loadItalic = (text: string) =>
 
 export default function BurgerMenu() {
     const { nav } = useTexts()
+    const { homePath, isHome } = useHomePath()
     const menu = useRef<HTMLDialogElement>(null)
     const [ignoresHover, setIgnoresHover] = useState(false)
     const links = {
@@ -46,7 +48,7 @@ export default function BurgerMenu() {
                     {Object.entries(links).map(([href, label]) => (
                         <a
                             key={href}
-                            href={href}
+                            href={isHome ? href : `${homePath}${href}`}
                             onClick={close}
                             className="liquid-link py-2 pr-[0.15em] hover:italic"
                         >

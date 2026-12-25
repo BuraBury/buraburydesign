@@ -1,11 +1,23 @@
-import { languageCodes, languages, type Language } from '../data/languages.ts'
-import { siteUrl } from '../data/links.ts'
+import { languageCodes, languages, pathInLanguage, type Language } from '../data/languages.ts'
+import { siteName, siteUrl } from '../data/links.ts'
+import { findProject, projectPath, type ProjectId } from '../data/projects.ts'
 import { texts } from '../data/texts.ts'
 
-const addressIn = (language: Language) => new URL(languages[language].path, siteUrl).href
+type Page = { path: string; title: string; description: string }
 
-export function pageHead(language: Language) {
-    const { title, description, imageAlt } = texts[language].meta
+export const homeHead = (language: Language) =>
+    pageHead(language, { ...texts[language].meta, path: '/' })
+
+export const projectHead = (language: Language, id: ProjectId) =>
+    pageHead(language, {
+        path: projectPath(id, 'en'),
+        title: `${findProject(id)!.name} | ${siteName}`,
+        description: texts[language].projects.items[id].text.replaceAll('\n', ' '),
+    })
+
+function pageHead(language: Language, { path, title, description }: Page) {
+    const { imageAlt } = texts[language].meta
+    const addressIn = (code: Language) => new URL(pathInLanguage(path, code), siteUrl).href
 
     return {
         meta: [

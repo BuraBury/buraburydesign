@@ -1,10 +1,18 @@
 import { en } from './en.ts'
+import type { GarnizenGradient } from './garnizenGradients.ts'
 import type { Language } from './languages.ts'
 import { pl } from './pl.ts'
-import type { ProjectId } from './projects.ts'
+import type { GalleryId, ProjectId } from './projects.ts'
 import type { ServiceId } from './services.ts'
 
-type Project = { status: string; text: string; imageAlt: string }
+type Project<Id extends ProjectId> = {
+    status: string
+    text: string
+    imageAlt: string
+    description: string
+    scope: string[]
+    gallery: Record<GalleryId<Id>, string>
+}
 
 export type Texts = {
     meta: { title: string; description: string; imageAlt: string }
@@ -19,7 +27,19 @@ export type Texts = {
         contact: string
     }
     hero: { tagline: string; lead: string }
-    projects: { heading: string; items: Record<ProjectId, Project> }
+    projects: {
+        heading: string
+        open: string
+        next: string
+        pause: string
+        play: string
+        items: { [Id in ProjectId]: Project<Id> }
+        gradients: {
+            heading: string
+            text: string
+            items: Record<GarnizenGradient['id'], { name: string; colours: string }>
+        }
+    }
     services: {
         heading: string
         priceFrom: string
