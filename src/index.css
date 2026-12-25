@@ -5,8 +5,12 @@
 @import './styles/about.css' layer(components);
 @import './styles/contact.css' layer(components);
 @import './styles/menu.css' layer(components);
+@import './styles/subpage.css' layer(components);
 
 @custom-variant contact-split (@media (width >= 55rem) and (height >= 35rem));
+
+/* From here on, the centred links clear the tagline. */
+@custom-variant wide-navbar (@media (width >= 52rem));
 
 @custom-variant short (@media (height < 38rem));
 
@@ -20,6 +24,15 @@
     }
 }
 
+/* Another page of the site slides away over the home page, so the intro would show halfway through. */
+@custom-variant plays-intro {
+    @media (prefers-reduced-motion: no-preference) {
+        &:where(html:not([data-skips-intro]) *) {
+            @slot;
+        }
+    }
+}
+
 @theme {
     --color-*: initial;
     --color-cream: #f4ecdd;
@@ -28,6 +41,7 @@
     --color-night: #1b1612;
     --color-orange: #f26a21;
     --color-rust: #c9400f;
+    --color-violet: #b58fdb;
     --color-error: #a3260b;
 
     --font-sans: 'DM Mono', monospace;
@@ -45,15 +59,14 @@
 
     --spacing-gutter: clamp(1.25rem, 4.5vw, 4rem);
     --spacing-navbar: 4.75rem;
-    --spacing-hero-top: min(1rem, 2svh);
     --spacing-hero-gap: min(1.5rem, 3svh);
     --spacing-hero-bottom: min(2rem, 4svh);
     --spacing-projects-top: min(clamp(3.5rem, 6vw, 5.5rem), 8svh);
     --spacing-hero: clamp(
         6.5rem,
-        100svh - var(--spacing-navbar) - var(--spacing-hero-top) - var(--spacing-hero-gap) -
-            var(--hero-text-height) - var(--spacing-hero-bottom) - var(--spacing-projects-top) -
-            1.05 * var(--text-heading) - 1rem,
+        100svh - var(--spacing-navbar) - var(--spacing-hero-gap) - var(--hero-text-height) -
+            var(--spacing-hero-bottom) - var(--spacing-projects-top) - 1.05 * var(--text-heading) -
+            1rem,
         clamp(25rem, 35vw, 33.75rem)
     );
     --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
@@ -66,6 +79,51 @@
     );
 
     --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    --animate-wobble: wobble 0.8s ease-out;
+    --animate-bounce-back: bounce-back 0.9s;
+
+    @keyframes wobble {
+        18% {
+            scale: 1.16 0.86;
+        }
+        36% {
+            scale: 0.9 1.1;
+        }
+        54% {
+            scale: 1.06 0.95;
+        }
+        72% {
+            scale: 0.98 1.03;
+        }
+    }
+
+    /* Each turn matches the distance, so that the circle rolls back and forth. */
+    @keyframes bounce-back {
+        0%,
+        46%,
+        78%,
+        100% {
+            translate: 0;
+            rotate: 0deg;
+            animation-timing-function: ease-out;
+        }
+        23% {
+            translate: -26%;
+            rotate: -30deg;
+            animation-timing-function: ease-in;
+        }
+        62% {
+            translate: -11%;
+            rotate: -12.5deg;
+            animation-timing-function: ease-in;
+        }
+        89% {
+            translate: -4%;
+            rotate: -4.5deg;
+            animation-timing-function: ease-in;
+        }
+    }
 }
 
 /* Inline, because the duration is set on each glow and does not exist at the root. */
@@ -107,9 +165,7 @@
 
 @layer base {
     :root {
-        --wordmark-top: calc(
-            var(--spacing-hero-top) + var(--spacing-hero) + var(--spacing-hero-gap)
-        );
+        --wordmark-top: calc(var(--spacing-hero) + var(--spacing-hero-gap));
         --navbar-wordmark: 1.75rem;
         --navbar-wordmark-top: calc(
             (var(--spacing-navbar) - var(--text-wordmark--line-height) * var(--navbar-wordmark)) / 2
@@ -138,7 +194,6 @@
     }
 
     html {
-        scroll-behavior: smooth;
         scrollbar-gutter: stable;
         scroll-padding-top: var(--spacing-navbar);
     }
@@ -148,6 +203,8 @@
     }
 
     body {
+        /* Chrome restores the scroll by an element, and the moving intro sends it to the wrong place. */
+        overflow-anchor: none;
         background: var(--color-cream);
         color: var(--color-ink);
         line-height: 1.6;
@@ -165,9 +222,9 @@
         outline-offset: 4px;
     }
 
-    @variant motion-reduce {
-        html {
-            scroll-behavior: auto;
+    @variant motion-safe {
+        html[data-scrolls-smoothly] {
+            scroll-behavior: smooth;
         }
     }
 }

@@ -10,9 +10,10 @@ import cloudeaPhones from '../assets/projects/cloudea-phones.webp'
 import cloudeaPosts from '../assets/projects/cloudea-posts.webp'
 import cloudeaTypefaces from '../assets/projects/cloudea-typefaces.webp'
 import cloudeaWebsite from '../assets/projects/cloudea-website.mp4'
+import garnizenHero from '../assets/projects/garnizen-hero.webp'
+import garnizenPrices from '../assets/projects/garnizen-prices.webp'
 import garnizenTreatments from '../assets/projects/garnizen-treatments.mp4'
 import garnizenTransition from '../assets/projects/garnizen-transition.mp4'
-import { pathInLanguage, type Language } from './languages.ts'
 
 type ProjectDetails = {
     id: string
@@ -61,8 +62,10 @@ const galleryItems = {
         { id: 'posts', src: cloudeaPosts, shape: 'banner' },
     ],
     garnizen: [
+        { id: 'hero', src: garnizenHero, shape: 'wide' },
         { id: 'transition', src: garnizenTransition, isVideo: true, isOnRight: true },
         { id: 'treatments', src: garnizenTreatments, isVideo: true },
+        { id: 'prices', src: garnizenPrices, shape: 'wide' },
     ],
 } as const satisfies Record<ProjectId, readonly GalleryItem[]>
 
@@ -83,8 +86,3 @@ export function projectAfter(id: ProjectId) {
     const next = projects[projects.indexOf(getProject(id)) + 1] ?? projects[0]
     return next.id
 }
-
-export const projectPath = (id: ProjectId, language: Language) =>
-    pathInLanguage(`/projects/${id}`, language)
-
-export const firstProjectLink = `#${projects[0].id}`

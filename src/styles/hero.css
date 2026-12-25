@@ -1,21 +1,30 @@
 /* The glows scale because Safari redraws their blur on every frame when the size changes. The grain is cropped instead, as scaling turns it into big dots. */
 .hero-frame {
-    --hero-top: calc(var(--spacing-navbar) + var(--spacing-hero-top));
     --hero-enter-height: calc(100lvh + 5rem);
     --hero-enter: 1.8s cubic-bezier(0.7, 0, 0.2, 1) 0.4s backwards;
 
     @variant motion-safe {
+        .glows {
+            transform-origin: top;
+        }
+
+        .grain {
+            inset: calc(-1 * var(--spacing-navbar)) 0 auto;
+            height: max(var(--hero-enter-height), var(--spacing-navbar) + var(--spacing-hero));
+            clip-path: inset(
+                var(--spacing-navbar) 0 calc(100% - var(--spacing-navbar) - var(--spacing-hero))
+            );
+        }
+    }
+
+    @variant plays-intro {
         animation: hero-above-navbar var(--hero-enter);
 
         .glows {
-            transform-origin: top;
             animation: hero-glows-enter var(--hero-enter);
         }
 
         .grain {
-            inset: calc(-1 * var(--hero-top)) 0 auto;
-            height: max(var(--hero-enter-height), var(--hero-top) + var(--spacing-hero));
-            clip-path: inset(var(--hero-top) 0 calc(100% - var(--hero-top) - var(--spacing-hero)));
             animation: hero-grain-enter var(--hero-enter);
         }
 
@@ -34,11 +43,6 @@
     @variant motion-safe {
         clip-path: inset(-0.1em -0.1em -0.25em);
 
-        span {
-            animation: hero-letter-enter 1.2s var(--ease-enter)
-                calc(1.5s + var(--enter-order) * 0.07s) backwards;
-        }
-
         @supports (animation-timeline: scroll()) {
             position: sticky;
             top: var(--navbar-wordmark-top);
@@ -47,6 +51,30 @@
             animation-timeline: scroll(root);
             animation-range: 0px var(--wordmark-docked);
         }
+    }
+
+    @variant plays-intro {
+        span {
+            animation: hero-letter-enter 1.2s var(--ease-enter)
+                calc(1.5s + var(--enter-order) * 0.07s) backwards;
+        }
+    }
+}
+
+.navbar::after {
+    position: absolute;
+    inset: auto 0 0;
+    border-bottom: 0.5px solid black;
+    content: '';
+}
+
+.navbar[data-over-hero]::after {
+    visibility: hidden;
+
+    @supports (animation-timeline: scroll()) {
+        animation: navbar-line-show step-end both;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--wordmark-docked) - 1px) var(--wordmark-docked);
     }
 }
 
@@ -60,19 +88,11 @@
     }
 }
 
-.hero-lead span {
+.hero-lead {
     --rise-from: 1em;
 
-    @variant motion-safe {
-        animation: rise 0.95s var(--ease-enter) calc(2s + var(--enter-order) * 0.055s) backwards;
-    }
-}
-
-.hero-button {
-    --rise-from: 1em;
-
-    @variant motion-safe {
-        animation: rise 0.95s var(--ease-enter) 2.8s backwards;
+    @variant plays-intro {
+        animation: rise 1.4s ease-out 2.7s backwards;
     }
 }
 
@@ -85,7 +105,7 @@
 
 @keyframes hero-glows-enter {
     from {
-        translate: 0 calc(-1 * var(--hero-top));
+        translate: 0 calc(-1 * var(--spacing-navbar));
         scale: 1 tan(atan2(var(--hero-enter-height), var(--spacing-hero)));
     }
 }
@@ -98,7 +118,7 @@
 
 @keyframes hero-emblem-enter {
     from {
-        translate: 0 calc(50svh - var(--hero-top) - var(--spacing-hero) / 2);
+        translate: 0 calc(50svh - var(--spacing-navbar) - var(--spacing-hero) / 2);
     }
 }
 
@@ -111,6 +131,12 @@
 @keyframes wordmark-dock {
     to {
         scale: tan(atan2(var(--navbar-wordmark), var(--text-wordmark)));
+    }
+}
+
+@keyframes navbar-line-show {
+    to {
+        visibility: visible;
     }
 }
 

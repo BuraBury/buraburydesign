@@ -35,7 +35,7 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 
 `src/routeTree.gen.ts` and `src/worker-configuration.d.ts` are generated, so don't edit them. After changing `wrangler.jsonc`, run `npm run types:worker` to update the second one.
 
-The security headers are set in both `public/_headers` and `src/server/withSecurityHeaders.ts`, so change them together.
+The security headers are set in `src/server/withSecurityHeaders.ts`. The build writes them to Cloudflare's `_headers` file for the static files too, from `vite.config.ts`.
 
 ## Contact form
 

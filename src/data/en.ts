@@ -21,9 +21,10 @@ export const en: Texts = {
     hero: {
         tagline: 'Brand and web design',
         lead: 'Logos, branding, websites and social media templates for those who make the world more beautiful.',
+        invite: 'Say hi!',
     },
     projects: {
-        heading: 'Projects',
+        heading: 'projects',
         open: 'See the project',
         next: 'Next project',
         contactPrompt: 'Like what you see?',
@@ -67,10 +68,11 @@ export const en: Texts = {
                 description: 'Modern web page design, highly responsive and sophisticated.',
                 scope: ['Website'],
                 gallery: {
+                    hero: 'First screen of the Garnizen website: the white logo on a grainy garnet and copper gradient',
                     transition:
                         'The first screen of the Garnizen website turns into an arch that opens onto the studio',
-                    treatments:
-                        'Two phones: three treatment cards sliding over one another, and the price list with a voucher stamp',
+                    treatments: 'Three treatment cards sliding over one another on a phone',
+                    prices: 'The Garnizen price list on a laptop screen and on a phone, with a voucher stamp',
                 },
             },
         },
@@ -105,7 +107,7 @@ export const en: Texts = {
             'Paulina in a pink cap and sunglasses, in front of red flowers and a sunlit stone wall',
     },
     contact: {
-        invite: 'Tell me about your project',
+        invite: 'Let’s talk',
         heading: 'Wanna collaborate?',
         lead: 'A rough idea is enough to start.',
         fields: {

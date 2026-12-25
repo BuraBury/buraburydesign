@@ -1,7 +1,7 @@
-import emblem from '../assets/emblem.svg'
 import paulinaMedium from '../assets/paulina-medium.webp'
 import paulinaSmall from '../assets/paulina-small.webp'
 import paulina from '../assets/paulina.webp'
+import WobblingEmblem from '../components/WobblingEmblem.tsx'
 import { github, instagram } from '../data/links.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 
@@ -26,9 +26,7 @@ export default function About() {
                             GitHub
                         </a>
                     </div>
-                    <div className="about-emblem flex flex-none items-center justify-center self-end rounded-full bg-orange">
-                        <img src={emblem} alt="" className="w-3/5" />
-                    </div>
+                    <WobblingEmblem />
                 </div>
             </div>
             <img

@@ -1,7 +1,9 @@
-import { Fragment, type CSSProperties } from 'react'
+import { useLocation } from '@tanstack/react-router'
+import type { CSSProperties } from 'react'
 import emblem from '../assets/emblem.svg'
 import ButtonLink from '../components/ButtonLink.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
+import { sectionLink } from '../data/addresses.ts'
 import { heroGlows } from '../data/glows.ts'
 import { wordmark } from '../data/links.ts'
 import { useTexts } from '../hooks/useTexts.ts'
@@ -11,10 +13,11 @@ const wordmarkStyle = '-ml-[0.07em] w-max font-wordmark text-wordmark tracking-n
 const enterOrder = (index: number) => ({ '--enter-order': index }) as CSSProperties
 
 export default function Hero() {
-    const { contact, hero } = useTexts()
+    const { hero } = useTexts()
+    const { pathname } = useLocation()
 
     return (
-        <section className="flex flex-col overflow-x-clip gap-hero-gap px-gutter pt-hero-top pb-hero-bottom">
+        <section className="flex flex-col overflow-x-clip gap-hero-gap px-gutter pb-hero-bottom">
             <div className="hero-frame relative -mx-gutter flex h-hero items-center justify-center">
                 <GrainGradient glows={heroGlows} moving />
                 <img
@@ -36,18 +39,13 @@ export default function Hero() {
                 <div aria-hidden="true" className={`invisible self-start ${wordmarkStyle}`}>
                     {wordmark}
                 </div>
-                <div className="mb-3.5 max-w-75">
-                    <p className="hero-lead">
-                        {hero.lead.split(' ').map((word, index) => (
-                            <Fragment key={index}>
-                                <span className="inline-block" style={enterOrder(index)}>
-                                    {word}
-                                </span>{' '}
-                            </Fragment>
-                        ))}
-                    </p>
-                    <ButtonLink href="#contact" className="hero-button mt-4 whitespace-nowrap">
-                        {contact.invite}
+                <div className="hero-lead mb-3.5 max-w-75">
+                    <p>{hero.lead}</p>
+                    <ButtonLink
+                        href={sectionLink('contact', pathname)}
+                        className="mt-4 whitespace-nowrap"
+                    >
+                        {hero.invite}
                     </ButtonLink>
                 </div>
             </div>
