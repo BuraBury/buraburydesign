@@ -1,14 +1,9 @@
 import Arrow from '../components/Arrow.tsx'
 import GrainGradient from '../components/GrainGradient.tsx'
 import LoopingVideo from '../components/LoopingVideo.tsx'
+import { addressOf } from '../data/addresses.ts'
 import { contactGlows } from '../data/glows.ts'
-import {
-    galleries,
-    getProject,
-    projectAfter,
-    projectPath,
-    type ProjectId,
-} from '../data/projects.ts'
+import { galleries, getProject, projectAfter, type ProjectId } from '../data/projects.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
 import ContactPrompt from '../sections/ContactPrompt.tsx'
@@ -88,7 +83,7 @@ export default function ProjectPage<Id extends ProjectId>({ id }: { id: Id }) {
                     <div className={`${column} relative pt-6 pb-8`}>
                         <ContactPrompt />
                         <a
-                            href={projectPath(projectAfter(id), language)}
+                            href={addressOf(projectAfter(id), language)}
                             className="group mt-8 mb-16 ml-auto flex min-h-11 w-fit items-center gap-3 border border-cream px-4 text-sm font-medium transition-colors hover:bg-cream hover:text-ink"
                         >
                             {texts.next}
