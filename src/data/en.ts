@@ -21,6 +21,7 @@ export const en: Texts = {
     hero: {
         tagline: 'Brand and web design',
         lead: 'Logos, branding, websites and social media templates for those who make the world more beautiful.',
+        invite: 'Say hi!',
     },
     projects: {
         heading: 'projects',
@@ -106,7 +107,7 @@ export const en: Texts = {
             'Paulina in a pink cap and sunglasses, in front of red flowers and a sunlit stone wall',
     },
     contact: {
-        invite: 'Tell me about your project',
+        invite: 'Let’s talk',
         heading: 'Wanna collaborate?',
         lead: 'A rough idea is enough to start.',
         fields: {

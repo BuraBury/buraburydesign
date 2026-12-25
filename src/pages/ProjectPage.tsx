@@ -24,8 +24,8 @@ export default function ProjectPage({ id }: { id: ProjectId }) {
         <>
             <Navbar />
             <main className="subpage">
-                <div className={`${column} pt-hero-top`}>
-                    <header className="grid gap-x-8 gap-y-4 border-t py-6 text-sm md:grid-cols-[1fr_2fr_auto]">
+                <div className={column}>
+                    <header className="grid gap-x-8 gap-y-4 py-6 text-sm md:grid-cols-[1fr_2fr_auto]">
                         <h1 className="text-service">{name}</h1>
                         <p className="max-w-150">{description}</p>
                         <div className="md:w-50">

@@ -9,7 +9,7 @@ export default function PrivacyPage() {
     return (
         <>
             <Navbar />
-            <main className="subpage mx-auto flex min-h-below-navbar max-w-[calc(42rem+2*var(--spacing-gutter))] flex-col px-gutter pt-hero-top pb-8">
+            <main className="subpage mx-auto flex min-h-below-navbar max-w-[calc(42rem+2*var(--spacing-gutter))] flex-col px-gutter pt-4 pb-8">
                 <h1 className="text-heading">{title}</h1>
                 <p className="mt-4 text-sm">{updated}</p>
                 <p className="mt-10">

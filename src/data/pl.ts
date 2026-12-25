@@ -22,6 +22,7 @@ export const pl: Texts = {
     hero: {
         tagline: 'Branding i strony',
         lead: 'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
+        invite: 'Powiedz cześć!',
     },
     projects: {
         heading: 'projekty',
@@ -108,7 +109,7 @@ export const pl: Texts = {
             'Paulina w różowej czapce i okularach przeciwsłonecznych, na tle czerwonych kwiatów i nasłonecznionego kamiennego muru',
     },
     contact: {
-        invite: 'Opowiedz o swoim projekcie',
+        invite: 'Porozmawiajmy',
         heading: 'Robimy coś razem?',
         lead: 'Na start wystarczy luźny pomysł.',
         fields: {

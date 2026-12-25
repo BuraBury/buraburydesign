@@ -1,4 +1,5 @@
 import { createRouter } from '@tanstack/react-router'
+import { scrollSmoothlyOnClicks } from './lib/smoothScroll.ts'
 import { routeTree } from './routeTree.gen.ts'
 
 export function getRouter() {
@@ -15,6 +16,7 @@ export function getRouter() {
         leaveScrollingToBrowser()
         // The router takes scrolling back when the back button restores a cached page, which iOS then shows from the top.
         addEventListener('pageshow', leaveScrollingToBrowser)
+        scrollSmoothlyOnClicks()
     }
     return router
 }

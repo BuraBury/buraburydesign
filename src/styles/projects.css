@@ -3,7 +3,7 @@
     --rise-from: 8rem;
 
     @variant plays-intro {
-        animation: rise 1.2s var(--ease-enter) 3s backwards;
+        animation: rise 1.2s var(--ease-enter) 3.4s backwards;
     }
 }
 
