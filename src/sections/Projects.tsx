@@ -1,9 +1,17 @@
 import { useLocation } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import CloudeaArtwork from '../components/CloudeaArtwork.tsx'
+import GarnizenArtwork from '../components/GarnizenArtwork.tsx'
 import ProjectCard from '../components/ProjectCard.tsx'
 import { addressOf, sectionLink } from '../data/addresses.ts'
-import { projects } from '../data/projects.ts'
+import { projects, type ProjectId } from '../data/projects.ts'
 import { useLanguage } from '../hooks/useLanguage.ts'
 import { useTexts } from '../hooks/useTexts.ts'
+
+const artworks: Record<ProjectId, ReactNode> = {
+    cloudea: <CloudeaArtwork />,
+    garnizen: <GarnizenArtwork />,
+}
 
 export default function Projects() {
     const language = useLanguage()
@@ -20,6 +28,7 @@ export default function Projects() {
                     key={project.id}
                     {...project}
                     {...items[project.id]}
+                    artwork={artworks[project.id]}
                     href={addressOf(project.id, language)}
                     linkLabel={open}
                 />

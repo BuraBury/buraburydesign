@@ -25,6 +25,147 @@
     }
 }
 
+/* Sized like artwork that covers the card, so that the logo keeps its place in it. */
+.project-logo {
+    --unit: max(100cqw / 1000, 100cqh / 1430);
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+
+    @media (width > 40rem) {
+        --unit: max(100cqw / 1800, 100cqh / 1200);
+    }
+
+    @media (width >= 80rem) {
+        --unit: max(100cqw / 2420, 100cqh / 1512);
+    }
+}
+
+.cloudea-emblem {
+    top: calc(50cqh - 346 * var(--unit));
+    height: calc(383 * var(--unit));
+
+    @media (width > 40rem) {
+        top: calc(50cqh - 444 * var(--unit));
+        height: calc(576 * var(--unit));
+    }
+
+    @media (width >= 80rem) {
+        top: calc(50cqh - 288 * var(--unit));
+    }
+}
+
+.garnizen-logo {
+    top: calc(50cqh - 225 * var(--unit));
+    width: calc(600 * var(--unit));
+    font-size: calc(55 * var(--unit));
+
+    p {
+        margin-top: 1.8em;
+    }
+
+    @media (width > 40rem) {
+        top: calc(50cqh - 253 * var(--unit));
+        width: calc(829 * var(--unit));
+        font-size: calc(60 * var(--unit));
+
+        p {
+            margin-top: 1em;
+        }
+    }
+
+    @media (width >= 80rem) {
+        top: calc(50cqh - 328 * var(--unit));
+        width: calc(1114 * var(--unit));
+        font-size: calc(73 * var(--unit));
+    }
+}
+
+.garnizen-still {
+    background:
+        radial-gradient(
+            21.3% 52.7% at 41.8% 85.4%,
+            #17161568 0%,
+            #1716155c 16.7%,
+            #1716153f 33.3%,
+            #17161522 50%,
+            #1716150e 66.7%,
+            #17161505 83.3%,
+            #17161500 100%
+        ),
+        radial-gradient(
+            37.3% 58.5% at 96.8% 89.8%,
+            #b78e8aa8 0%,
+            #b78e8a94 16.7%,
+            #b78e8a66 33.3%,
+            #b78e8a37 50%,
+            #b78e8a17 66.7%,
+            #b78e8a07 83.3%,
+            #b78e8a00 100%
+        ),
+        radial-gradient(
+            21.8% 47.9% at 55.1% 89.4%,
+            #4a2c4065 0%,
+            #4a2c4059 16.7%,
+            #4a2c403d 33.3%,
+            #4a2c4021 50%,
+            #4a2c400e 66.7%,
+            #4a2c4004 83.3%,
+            #4a2c4000 100%
+        ),
+        radial-gradient(
+            39.6% 57.2% at 74.3% 68.6%,
+            #171615ad 0%,
+            #17161599 16.7%,
+            #17161569 33.3%,
+            #17161538 50%,
+            #17161517 66.7%,
+            #17161508 83.3%,
+            #17161500 100%
+        ),
+        radial-gradient(
+            31.9% 57.9% at 20.3% 80.3%,
+            #d4a083d0 0%,
+            #d4a083b7 16.7%,
+            #d4a0837e 33.3%,
+            #d4a08343 50%,
+            #d4a0831c 66.7%,
+            #d4a08309 83.3%,
+            #d4a08300 100%
+        ),
+        radial-gradient(
+            58.8% 79.3% at 5.6% 79.7%,
+            #b97858fb 0%,
+            #b97858de 16.7%,
+            #b9785898 33.3%,
+            #b9785852 50%,
+            #b9785822 66.7%,
+            #b978580b 83.3%,
+            #b9785800 100%
+        ),
+        radial-gradient(
+            45.5% 65.1% at 96% 2.1%,
+            #b78e8a9e 0%,
+            #b78e8a8b 16.7%,
+            #b78e8a60 33.3%,
+            #b78e8a33 50%,
+            #b78e8a15 66.7%,
+            #b78e8a07 83.3%,
+            #b78e8a00 100%
+        ),
+        radial-gradient(
+            58.7% 66.1% at 43.1% 0.6%,
+            #743c3cff 0%,
+            #743c3ce1 16.7%,
+            #743c3c9b 33.3%,
+            #743c3c53 50%,
+            #743c3c23 66.7%,
+            #743c3c0b 83.3%,
+            #743c3c00 100%
+        ),
+        #3d1918;
+}
+
 .project-text {
     max-width: 25rem;
 
