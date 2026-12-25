@@ -33,7 +33,7 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | Garnizen's gradients      | `src/data/garnizenGradients.ts`    |
 | Code only the Worker runs | `src/server`                       |
 
-`src/routeTree.gen.ts` and `src/worker-configuration.d.ts` are generated, so don't edit them. After changing `wrangler.jsonc`, run `npm run types:worker` to update the second one.
+`src/routeTree.gen.ts` and `src/worker-configuration.d.ts` are generated, so don't edit them. The second one takes its types from `cloudflare.config.ts`; `npm run types:worker` generates it again.
 
 The security headers are set in `src/server/withSecurityHeaders.ts`. The build writes them to Cloudflare's `_headers` file for the static files too, from `vite.config.ts`.
 
@@ -49,13 +49,13 @@ For development, copy `.env.example` to `.env` and fill both in. Never commit `.
 For the live site, save both as secrets of the Worker:
 
 ```sh
-npx wrangler secret put GMAIL_ADDRESS
-npx wrangler secret put GMAIL_APP_PASSWORD
+npx cf workers secrets update GMAIL_ADDRESS --worker buraburydesign
+npx cf workers secrets update GMAIL_APP_PASSWORD --worker buraburydesign
 ```
 
 The build needs `GMAIL_ADDRESS` too, because the pages show the address. If Cloudflare builds the site, add it under the Worker's build variables.
 
-One visitor (for IPv6, one network) can send about five messages a minute; the limit is in `wrangler.jsonc`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs say why.
+One visitor (for IPv6, one network) can send about five messages a minute; the limit is in `cloudflare.config.ts`. A message that fills in the hidden field meant for bots still arrives, with `[Spam?]` in the subject. When an email can't be sent, the Worker's logs say why.
 
 ## Releasing
 
@@ -63,5 +63,5 @@ Work lands on `dev`, and `main` only changes with a release.
 
 1. On a branch from `dev`, run `npm version <number> --no-git-tag-version` and merge it back.
 2. Open a pull request from `dev` into `main` and merge it once its check has passed.
-3. On an up-to-date `main`, run `npm run deploy`. It builds the site and puts it live on [bura-bury.dev](https://bura-bury.dev).
+3. On an up-to-date `main`, run `npm run deploy`. It builds the site and puts it live on [bura-bury.dev](https://bura-bury.dev). The first time, sign in with `npx cf auth login`.
 4. Publish a GitHub release from `main`, tagged `vX.Y.Z`.
