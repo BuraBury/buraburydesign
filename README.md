@@ -1,6 +1,6 @@
 # BuraBury design
 
-The portfolio of Paulina Bury, brand and web design for the beauty industry, made for [bura-bury.dev](https://bura-bury.dev). In English at `/` and Polish at `/pl`.
+The portfolio of Paulina Bury, brand and web design for the beauty industry, made for [bura-bury.dev](https://bura-bury.dev). In English at `/` and Polish at `/pl`, with a page for each project under `/projects`.
 
 Built with React, TypeScript, [TanStack Start](https://tanstack.com/start) and Tailwind CSS, for Cloudflare Workers.
 
@@ -25,11 +25,12 @@ Run `npm run check` before you push: it checks the formatting, lint and types, r
 | Texts and page titles     | `src/data/en.ts`, `src/data/pl.ts` |
 | Links                     | `src/data/links.ts`                |
 | Starting prices           | `src/data/services.ts`             |
-| Projects                  | `src/data/projects.ts`             |
+| Projects and their images | `src/data/projects.ts`             |
 | Page sections             | `src/sections`                     |
 | Colours, spacing and type | `src/index.css`                    |
 | Styles of one section     | `src/styles`                       |
 | Gradients                 | `src/data/glows.ts`                |
+| Garnizen's gradients      | `src/data/garnizenGradients.ts`    |
 
 `src/routeTree.gen.ts` is generated, so don't edit it.
 

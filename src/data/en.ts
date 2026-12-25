@@ -23,17 +23,53 @@ export const en: Texts = {
     },
     projects: {
         heading: 'Projects',
+        open: 'See the project',
+        next: 'Next project',
+        pause: 'Pause the video',
+        play: 'Play the video',
+        gradients: {
+            heading: 'Gradients',
+            text: 'The colours drift slowly, like candlelight.',
+            items: {
+                plum: { name: 'Ritual', colours: 'Plum, marsala, dusty rose and copper' },
+                olive: { name: 'Knowledge', colours: 'Olive, walnut, taupe and copper' },
+                cream: { name: 'Calm', colours: 'Cream, porcelain, linen, rose and copper' },
+            },
+        },
         items: {
             cloudea: {
                 status: 'Live',
                 text: 'Great nails and online booking, all in one place. A nail studio in Zgorzelec.\nWebsite in Polish and German.',
                 imageAlt: 'Cloudea home page: a dark oval emblem on a pearl background',
+                description:
+                    'The logo combines the letter C with the shape of a nail. Its elements bring to mind strokes of nail polish.',
+                scope: ['Logo', 'Brand book', 'Website', 'Social media templates'],
+                gallery: {
+                    emblem: 'Dark oval Cloudea emblem on a pearl background',
+                    logo: 'Logo from the brand book: the full Cloudea Studio logo, and the oval emblem on its own',
+                    colours:
+                        'Colour palette from the brand book: beige as the primary colour, brown as the secondary and blue as the accent',
+                    typefaces:
+                        'Typefaces from the brand book: Snell Roundhand and Jost, in beige on brown',
+                    website:
+                        'Scroll through the Cloudea website: pearl first screen, price list, about, gallery and contact',
+                    phones: 'Price list and about section of the website on two phones',
+                    posts: 'Four social media posts: a photo cover, a price list, a text slide and the emblem on pearl',
+                },
             },
             garnizen: {
                 status: 'Launching soon',
                 text: 'A calm little corner of the internet for a beauty and body-therapy studio in Gdańsk.',
                 imageAlt:
                     'Garnizen holding page: the white Garnizen logo on a grainy garnet and copper gradient',
+                description: 'Modern web page design, highly responsive and sophisticated.',
+                scope: ['Website'],
+                gallery: {
+                    transition:
+                        'The first screen of the Garnizen website turns into an arch that opens onto the studio',
+                    treatments:
+                        'Two phones: three treatment cards sliding over one another, and the price list with a voucher stamp',
+                },
             },
         },
     },

@@ -1,6 +1,4 @@
 .service {
-    --rise-from: 3rem;
-
     &::details-content {
         display: grid;
         grid-template-rows: 0fr;
@@ -11,15 +9,6 @@
 
     &[open]::details-content {
         grid-template-rows: 1fr;
-    }
-
-    /* A fixed distance, because an open item can be taller than the screen and would stay faded. */
-    @variant motion-safe {
-        @supports (animation-timeline: view()) and (animation-range: entry) {
-            animation: rise auto linear backwards;
-            animation-timeline: view();
-            animation-range: entry entry 10rem;
-        }
     }
 
     @variant motion-reduce {

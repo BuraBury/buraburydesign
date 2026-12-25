@@ -12,7 +12,7 @@ export default function Services() {
             <h2 className="flex-[1_1_18.75rem] text-heading">{heading}</h2>
             <div className="min-w-0 flex-[1.5_1_20rem] border-t">
                 {serviceIds.map((id) => (
-                    <details key={id} name="services" className="group service border-b">
+                    <details key={id} name="services" className="group service rising border-b">
                         <summary className="flex min-h-service cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
                             <PlusIcon />
                             <h3 className="text-service">{items[id].name}</h3>

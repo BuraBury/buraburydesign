@@ -7,7 +7,12 @@ import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 import pkg from './package.json' with { type: 'json' }
 
-const routes = rootRoute('__root.tsx', [index('home.tsx'), route('/pl', 'home-pl.tsx')])
+const routes = rootRoute('__root.tsx', [
+    index('home.tsx'),
+    route('/pl', 'home-pl.tsx'),
+    route('/projects/$project', 'project.tsx'),
+    route('/pl/projects/$project', 'project-pl.tsx'),
+])
 
 const hideTextUntilFontLoads = {
     name: 'font-display-block',
@@ -34,7 +39,8 @@ export default defineConfig(({ mode }) => ({
             prerender: {
                 enabled: true,
                 autoSubfolderIndex: false,
-                crawlLinks: false,
+                crawlLinks: true,
+                filter: ({ path }) => !path.includes('#'),
             },
         }),
         react(),

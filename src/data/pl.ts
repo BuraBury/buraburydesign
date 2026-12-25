@@ -24,17 +24,54 @@ export const pl: Texts = {
     },
     projects: {
         heading: 'Projekty',
+        open: 'Zobacz projekt',
+        next: 'Następny projekt',
+        pause: 'Zatrzymaj film',
+        play: 'Odtwórz film',
+        gradients: {
+            heading: 'Gradienty',
+            text: 'Kolory powoli płyną jak światło świecy.',
+            items: {
+                plum: { name: 'Rytuał', colours: 'Śliwka, marsala, przygaszony róż i miedź' },
+                olive: { name: 'Wiedza', colours: 'Oliwka, orzech, taupe i miedź' },
+                cream: { name: 'Spokój', colours: 'Krem, porcelana, len, róż i miedź' },
+            },
+        },
         items: {
             cloudea: {
                 status: 'Online',
                 text: 'Świetne pazy i rezerwacja online w jednym miejscu. Studio paznokci w Zgorzelcu.\nStrona po polsku i niemiecku.',
                 imageAlt: 'Strona główna Cloudea: ciemny owalny emblemat na perłowym tle',
+                description:
+                    'Logo łączy w sobie literę C oraz kształt paznokcia. Elementy przywodzą na myśl smugi lakieru do paznokci.',
+                scope: ['Logo', 'Brand book', 'Strona internetowa', 'Szablony do social mediów'],
+                gallery: {
+                    emblem: 'Ciemny owalny emblemat Cloudea na perłowym tle',
+                    logo: 'Logo z brand booka: pełne logo Cloudea Studio i osobno owalny emblemat',
+                    colours:
+                        'Paleta kolorów z brand booka: beż jako kolor główny, brąz jako drugi i błękit jako akcent',
+                    typefaces:
+                        'Kroje pisma z brand booka: Snell Roundhand i Jost, beżowe na brązowym tle',
+                    website:
+                        'Przewijanie strony Cloudea: perłowy pierwszy ekran, cennik, sekcja „Poznajmy się”, galeria i kontakt',
+                    phones: 'Cennik i sekcja „Poznajmy się” na dwóch telefonach',
+                    posts: 'Cztery posty do social mediów: okładka ze zdjęciem, cennik, slajd z tekstem i emblemat na perłowym tle',
+                },
             },
             garnizen: {
                 status: 'Już wkrótce',
                 text: 'Spokojny kącik w internecie dla gabinetu kosmetyki i terapii ciała w Gdańsku.',
                 imageAlt:
                     'Strona zapowiedzi Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',
+                description:
+                    'Nowoczesny projekt strony internetowej, w pełni responsywny i wyrafinowany.',
+                scope: ['Strona internetowa'],
+                gallery: {
+                    transition:
+                        'Pierwszy ekran strony Garnizen zmienia się w łuk, który otwiera się na wnętrze gabinetu',
+                    treatments:
+                        'Dwa telefony: trzy karty zabiegów nasuwające się na siebie i cennik z pieczątką „Voucher”',
+                },
             },
         },
     },

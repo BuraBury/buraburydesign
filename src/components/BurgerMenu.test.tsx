@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import BurgerMenu from './BurgerMenu.tsx'
 
-vi.mock('../hooks/useLanguage.ts', () => ({ useLanguage: () => 'en' }))
+vi.mock('@tanstack/react-router', () => ({ useLocation: () => ({ pathname: '/' }) }))
 
 it('holds the links and languages, and closes once a section is picked', () => {
     render(<BurgerMenu />)
