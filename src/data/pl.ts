@@ -20,7 +20,6 @@ export const pl: Texts = {
         contact: 'Kontakt',
     },
     hero: {
-        tagline: 'Branding i strony',
         lead: 'Logo, branding, strony i szablony do social mediów dla tych, którzy sprawiają, że świat jest piękniejszy.',
         invite: 'Porozmawiajmy',
     },
@@ -46,7 +45,7 @@ export const pl: Texts = {
                 text: 'Śliczne paznokcie i rezerwacja online w jednym miejscu. Studio paznokci w Zgorzelcu.\nStrona po polsku i niemiecku.',
                 imageAlt: 'Strona główna Cloudea: ciemny owalny emblemat na perłowym tle',
                 description:
-                    'Logo łączy w sobie literę C oraz kształt paznokcia. Elementy przywodzą na myśl smugi lakieru do paznokci.',
+                    'Logo łączy w sobie literę C oraz kształt paznokcia. Elementy przywodzą na myśl smugi lakieru do paznokci. Strona działa po polsku i niemiecku. Wizytę można zarezerwować online poprzez stronę.',
                 scope: ['Logo', 'Brand book', 'Strona internetowa', 'Szablony do social mediów'],
                 gallery: {
                     emblem: 'Ciemny owalny emblemat Cloudea na perłowym tle',
@@ -67,7 +66,7 @@ export const pl: Texts = {
                 imageAlt:
                     'Strona zapowiedzi Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',
                 description:
-                    'Nowoczesny projekt strony internetowej, w pełni responsywny i wyrafinowany.',
+                    'Nowoczesny projekt strony internetowej, w pełni responsywny i wyrafinowany. Projekt strony nawiązuje do wnętrza gabinetu. Jej kolory i elementy graficzne odpowiadają barwom ścian i deskom na suficie.',
                 scope: ['Strona internetowa'],
                 gallery: {
                     hero: 'Pierwszy ekran strony Garnizen: białe logo na ziarnistym, bordowo-miedzianym gradiencie',

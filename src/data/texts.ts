@@ -26,7 +26,7 @@ export type Texts = {
         about: string
         contact: string
     }
-    hero: { tagline: string; lead: string; invite: string }
+    hero: { lead: string; invite: string }
     projects: {
         heading: string
         open: string

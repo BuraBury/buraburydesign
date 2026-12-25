@@ -18,7 +18,7 @@ export default function Hero() {
 
     return (
         <section className="flex flex-col overflow-x-clip gap-hero-gap px-gutter pb-hero-bottom">
-            <div className="hero-frame relative -mx-gutter flex h-hero items-center justify-center">
+            <div className="hero-frame relative -mx-gutter -mt-navbar flex items-center pt-navbar justify-center">
                 <GrainGradient glows={heroGlows} moving />
                 <img
                     src={emblem}
