@@ -42,7 +42,7 @@ export const en: Texts = {
         items: {
             cloudea: {
                 status: 'Live',
-                text: 'Great nails and online booking, all in one place. A nail studio in Zgorzelec.\nWebsite in Polish and German.',
+                text: 'Pretty nails and online booking, all in one place. A nail studio in Zgorzelec.\nWebsite in Polish and German.',
                 imageAlt: 'Cloudea home page: a dark oval emblem on a pearl background',
                 description:
                     'The logo combines the letter C with the shape of a nail. Its elements bring to mind strokes of nail polish.',
@@ -101,7 +101,7 @@ export const en: Texts = {
     },
     about: {
         heading: 'Hi, I’m Paulina',
-        work: 'I’ve been building websites professionally for 10 years as a full-stack developer. I have a soft spot for the beauty industry, and wellness projects are my favourite.\nYou do the glow-ups, and I make sure they look just as good online.',
+        work: 'I’m the creative mind behind bura.bury design studio. I cater to what each client needs, with one goal: the best branding, web design and website implementation there is.\nMy area of expertise is the beauty industry.',
         life: 'After work I surf and swoon over dogs.',
         photoAlt:
             'Paulina in a pink cap and sunglasses, in front of red flowers and a sunlit stone wall',

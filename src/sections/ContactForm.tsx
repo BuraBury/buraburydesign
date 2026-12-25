@@ -72,7 +72,7 @@ export default function ContactForm({ onSent }: { onSent: () => void }) {
                 type="submit"
                 disabled={!hydrated}
                 aria-disabled={status === 'sending'}
-                className="form-send cursor-pointer self-start justify-self-start bg-orange px-8.5 font-medium transition-colors hover:bg-ink hover:text-cream disabled:cursor-wait aria-disabled:cursor-wait"
+                className="form-send cursor-pointer self-start justify-self-start bg-orange px-8.5 headline text-xl transition-colors hover:bg-ink hover:text-cream disabled:cursor-wait aria-disabled:cursor-wait"
             >
                 {status === 'sending' ? contact.sending : contact.send}
             </button>
@@ -90,7 +90,7 @@ function ServiceChoices() {
 
     return (
         <fieldset className="form-services min-w-0">
-            <legend className="font-medium">{contact.fields.services}</legend>
+            <legend className="font-normal">{contact.fields.services}</legend>
             <div className="flex flex-wrap gap-x-5">
                 {serviceIds.map((id) => (
                     <label
