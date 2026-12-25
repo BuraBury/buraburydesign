@@ -1,12 +1,7 @@
-import {
-    createMemoryHistory,
-    createRootRoute,
-    createRouter,
-    RouterProvider,
-} from '@tanstack/react-router'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { sendContactMessage } from '../lib/sendContactMessage.ts'
+import { renderAtPath } from '../test/renderAtPath.tsx'
 import HomePage from './HomePage.tsx'
 
 vi.mock('../lib/sendContactMessage.ts', () => ({ sendContactMessage: vi.fn() }))
@@ -18,11 +13,7 @@ beforeEach(() => {
 })
 
 async function openPage(path: string) {
-    const router = createRouter({
-        routeTree: createRootRoute({ component: HomePage, notFoundComponent: HomePage }),
-        history: createMemoryHistory({ initialEntries: [path] }),
-    })
-    render(<RouterProvider router={router as never} />)
+    renderAtPath(path, HomePage)
     await screen.findByRole('heading', { level: 1 })
 }
 
@@ -45,13 +36,16 @@ it('sends the message and says thank you', async () => {
     expect(await screen.findByRole('heading', { name: 'Got your email!' })).toHaveFocus()
     expect(screen.getByRole('heading', { name: 'Thanks for reaching out' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: 'Wanna collaborate?' })).toBeNull()
-    expect(Object.fromEntries(send.mock.calls[0][0].data)).toEqual({
-        name: 'Anna Nowak',
-        email: 'anna@example.com',
-        service: 'logo',
-        message: 'I need a logo',
-        topic: '',
-    })
+    const sent = send.mock.calls.map(([{ data }]) => Object.fromEntries(data))
+    expect(sent).toEqual([
+        {
+            name: 'Anna Nowak',
+            email: 'anna@example.com',
+            service: 'logo',
+            message: 'I need a logo',
+            topic: '',
+        },
+    ])
 })
 
 it('keeps the message and shows the email address when sending fails', async () => {
