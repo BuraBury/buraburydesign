@@ -5,7 +5,7 @@ updates:
       directory: /
       target-branch: dev
       schedule:
-          interval: weekly
+          interval: monthly
       commit-message:
           prefix: build(deps)
       groups:
@@ -16,6 +16,6 @@ updates:
       directory: /
       target-branch: dev
       schedule:
-          interval: weekly
+          interval: monthly
       commit-message:
           prefix: ci(deps)
