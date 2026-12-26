@@ -60,15 +60,17 @@
 }
 
 .rolling-emblem:not([data-resting]) {
-    @variant motion-safe {
-        @supports (animation-timeline: view()) {
-            animation:
-                fall linear both,
-                roll-away cubic-bezier(0.4, 0.15, 1, 1) forwards;
-            animation-timeline: --about;
-            animation-range:
-                exit 4px exit var(--landing),
-                exit var(--landing) exit 75%;
+    @variant desktop {
+        @variant motion-safe {
+            @supports (animation-timeline: view()) {
+                animation:
+                    fall linear both,
+                    roll-away cubic-bezier(0.4, 0.15, 1, 1) forwards;
+                animation-timeline: --about;
+                animation-range:
+                    exit 4px exit var(--landing),
+                    exit var(--landing) exit 75%;
+            }
         }
     }
 }
