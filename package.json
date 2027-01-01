@@ -37,7 +37,7 @@
         "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
     },
     "dependencies": {
-        "@fontsource/cormorant-garamond": "5.3.1",
+        "@fontsource/cormorant-garamond": "6.0.1",
         "@fontsource/lexend": "6.0.0",
         "@fontsource/phudu": "6.0.0",
         "@tanstack/react-router": "1.171.0",
